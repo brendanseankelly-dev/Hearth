@@ -1,0 +1,2415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Hearth — Kelly-Nguyen Family Organizer</title>
+    <!-- PWA & Mobile Home-Screen App Tags (iOS & Android) -->
+    <meta name="application-name" content="Hearth">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Hearth">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#4F46E5">
+    <!-- Embedded Hearth App Icon (SVG Data URI for Home Screen & Favicon) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234F46E5'/%3E%3Cstop offset='100%25' stop-color='%237C3AED'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M96 244L256 112l160 132v152a20 20 0 01-20 20h-96V292h-88v124h-96a20 20 0 01-20-20V244z' fill='none' stroke='%23ffffff' stroke-width='34' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234F46E5'/%3E%3Cstop offset='100%25' stop-color='%237C3AED'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M96 244L256 112l160 132v152a20 20 0 01-20 20h-96V292h-88v124h-96a20 20 0 01-20-20V244z' fill='none' stroke='%23ffffff' stroke-width='34' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <!-- Dynamic Web App Manifest for Standalone Installation -->
+    <script>
+        (function injectPWAManifest() {
+            const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234F46E5'/%3E%3Cstop offset='100%25' stop-color='%237C3AED'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M96 244L256 112l160 132v152a20 20 0 01-20 20h-96V292h-88v124h-96a20 20 0 01-20-20V244z' fill='none' stroke='%23ffffff' stroke-width='34' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E";
+            const manifest = {
+                name: "Hearth — Kelly-Nguyen Family",
+                short_name: "Hearth",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#FAF9F6",
+                theme_color: "#4F46E5",
+                icons: [
+                    { src: iconSvg, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+                    { src: iconSvg, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+            const link = document.createElement("link");
+            link.rel = "manifest";
+            link.href = URL.createObjectURL(blob);
+            document.head.appendChild(link);
+        })();
+    </script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF9F6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Subtle custom scrollbar and smooth transitions */
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #FAF9F6;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.22s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+
+    <!-- ==================== DESKTOP SIDEBAR ==================== -->
+    <aside class="hidden md:flex md:flex-col md:w-64 lg:w-72 bg-white border-r border-slate-200/80 min-h-screen sticky top-0 h-screen shrink-0 z-20">
+        <!-- Brand Header -->
+        <div class="p-6 flex items-center gap-3 border-b border-slate-100">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/>
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-lg font-bold tracking-tight text-slate-900 leading-none">Hearth</h1>
+                <p class="text-xs text-slate-500 mt-1 font-medium">Kelly-Nguyen Family</p>
+            </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav id="desktop-nav" class="flex-1 p-4 space-y-1.5 overflow-y-auto">
+            <!-- Nav buttons injected by JS -->
+        </nav>
+
+        <!-- Family Members Quick List -->
+        <div class="p-4 border-t border-slate-100 bg-slate-50/60">
+            <div class="flex items-center justify-between mb-3 px-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Family Members</span>
+                <button onclick="openModal('member')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 px-2 py-1 rounded-lg hover:bg-indigo-50 transition">+ Add</button>
+            </div>
+            <div id="sidebar-members" class="space-y-1.5">
+                <!-- Members injected by JS -->
+            </div>
+            <!-- Live Sync Status Footer -->
+            <button onclick="openSyncModal()" class="mt-4 w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white border border-slate-200/80 hover:border-indigo-300 transition text-left">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span id="sidebar-sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+                    <span id="sidebar-sync-text" class="text-xs font-semibold text-slate-600 truncate">Connecting...</span>
+                </div>
+                <span class="text-[10px] font-bold text-indigo-600 shrink-0">Sync</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT WRAPPER ==================== -->
+    <div class="flex-1 flex flex-col min-w-0 pb-24 md:pb-8">
+
+        <!-- Mobile Top Header -->
+        <header class="md:hidden sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80 px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="text-base font-bold text-slate-900 leading-tight">Hearth</h1>
+                        <button onclick="openSyncModal()" class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-slate-100 text-[10px] font-semibold text-slate-600" aria-label="Sync status">
+                            <span id="mobile-sync-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                            <span id="mobile-sync-text">Sync</span>
+                        </button>
+                    </div>
+                    <p id="mobile-date-label" class="text-[11px] text-slate-500 font-medium"></p>
+                </div>
+            </div>
+            <button onclick="openQuickAddMenu()" class="bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                Quick Add
+            </button>
+        </header>
+
+        <!-- Desktop Top Bar -->
+        <header class="hidden md:flex items-center justify-between px-8 py-5 bg-white/70 backdrop-blur-md border-b border-slate-200/60 sticky top-0 z-20">
+            <div>
+                <h2 id="page-title" class="text-2xl font-bold text-slate-900 tracking-tight">Dashboard</h2>
+                <p id="desktop-date-label" class="text-sm text-slate-500 mt-0.5"></p>
+            </div>
+            <div class="flex items-center gap-2.5">
+                <button onclick="openModal('event')" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 text-slate-700 text-sm font-semibold shadow-sm transition flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-indigo-500"></span> + Event
+                </button>
+                <button onclick="openModal('chore')" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50/40 text-slate-700 text-sm font-semibold shadow-sm transition flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span> + Task
+                </button>
+                <button onclick="openModal('expense')" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 hover:border-amber-300 hover:bg-amber-50/40 text-slate-700 text-sm font-semibold shadow-sm transition flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-500"></span> + Cost
+                </button>
+                <button onclick="openModal('grocery')" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm shadow-indigo-200 transition flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                    Add Item
+                </button>
+            </div>
+        </header>
+
+        <!-- Family Member Filter Strip (Shared across views) -->
+        <div id="member-filter-bar" class="px-4 md:px-8 pt-4 pb-2 flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <!-- Filter pills injected by JS -->
+        </div>
+
+        <!-- Main Dynamic View Container -->
+        <main id="app-content" class="flex-1 px-4 md:px-8 py-4 max-w-6xl w-full mx-auto animate-fade-in">
+            <!-- Active view rendered here -->
+        </main>
+    </div>
+
+    <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+    <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-1.5 py-2 flex items-center justify-between gap-0.5 overflow-x-auto no-scrollbar z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.04)]">
+        <!-- Mobile nav buttons injected by JS -->
+    </nav>
+
+    <!-- ==================== REUSABLE MODAL OVERLAY ==================== -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="handleBackdropClick(event)">
+        <div id="modal-container" class="bg-white rounded-3xl shadow-2xl w-full max-w-md overflow-hidden border border-slate-100 animate-fade-in">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 id="modal-title" class="text-lg font-bold text-slate-900">Modal Title</h3>
+                <button onclick="closeModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition" aria-label="Close modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="modal-body" class="p-6 max-h-[78vh] overflow-y-auto">
+                <!-- Dynamic form content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-container" class="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== APPLICATION SCRIPT ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            updateDoc,
+            deleteDoc,
+            collection,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        /**
+         * HEARTH — KELLY-NGUYEN FAMILY ORGANIZER (Real-Time Sync Edition)
+         * Customized for Thao, Brendan, Mari, and Esme (Holland Park, London).
+         */
+
+        // --- Utility Date Helpers ---
+        const today = new Date();
+        function formatISODate(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+        function addDays(baseDate, days) {
+            const d = new Date(baseDate);
+            d.setDate(d.getDate() + days);
+            return d;
+        }
+        const TODAY_ISO = formatISODate(today);
+        const TOMORROW_ISO = formatISODate(addDays(today, 1));
+
+        const DAYS_OF_WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+        const GROCERY_CATEGORIES = ['Produce', 'Dairy & Eggs', 'Bakery', 'Meat & Pantry', 'Household'];
+        const EXPENSE_CATEGORIES = ['Groceries', 'Kids & School', 'Utilities', 'Dining', 'Home', 'Activities'];
+
+        // Color Palette definitions for members
+        const MEMBER_COLORS = {
+            indigo: { bg: 'bg-indigo-100', text: 'text-indigo-700', dot: 'bg-indigo-500', border: 'border-indigo-200', ring: 'ring-indigo-500' },
+            teal:   { bg: 'bg-teal-100',   text: 'text-teal-700',   dot: 'bg-teal-500',   border: 'border-teal-200',   ring: 'ring-teal-500' },
+            amber:  { bg: 'bg-amber-100',  text: 'text-amber-800',  dot: 'bg-amber-500',  border: 'border-amber-200',  ring: 'ring-amber-500' },
+            rose:   { bg: 'bg-rose-100',   text: 'text-rose-700',   dot: 'bg-rose-500',   border: 'border-rose-200',   ring: 'ring-rose-500' },
+            violet: { bg: 'bg-violet-100', text: 'text-violet-700', dot: 'bg-violet-500', border: 'border-violet-200', ring: 'ring-violet-500' },
+            sky:    { bg: 'bg-sky-100',    text: 'text-sky-700',    dot: 'bg-sky-500',    border: 'border-sky-200',    ring: 'ring-sky-500' },
+            slate:  { bg: 'bg-slate-100',  text: 'text-slate-700',  dot: 'bg-slate-500',  border: 'border-slate-200',  ring: 'ring-slate-500' }
+        };
+
+        // --- Personalized Kelly-Nguyen Family Data (sourced from Gmail) ---
+        const FAMILY_PROFILE_VERSION = 'kelly-nguyen-v2';
+
+        // --- 2027 Annual Calendar Reference Data (School Terms, UK Bank Holidays, Visitors & Milestones) ---
+        const CALENDAR_2027_RANGES = [
+            // UK Bank Holidays 2027 (England & Wales)
+            { start: '2027-01-01', end: '2027-01-01', label: "New Year's Day (UK Bank Holiday)", type: 'holiday' },
+            { start: '2027-03-26', end: '2027-03-26', label: 'Good Friday (UK Bank Holiday)', type: 'holiday' },
+            { start: '2027-03-29', end: '2027-03-29', label: 'Easter Monday (UK Bank Holiday)', type: 'holiday' },
+            { start: '2027-05-03', end: '2027-05-03', label: 'Early May Bank Holiday', type: 'holiday' },
+            { start: '2027-05-31', end: '2027-05-31', label: 'Spring Bank Holiday', type: 'holiday' },
+            { start: '2027-08-30', end: '2027-08-30', label: 'Summer Bank Holiday', type: 'holiday' },
+            { start: '2027-12-27', end: '2027-12-27', label: 'Christmas Day (Substitute Bank Holiday)', type: 'holiday' },
+            { start: '2027-12-28', end: '2027-12-28', label: 'Boxing Day (Substitute Bank Holiday)', type: 'holiday' },
+
+            // Mari — Norland Place School Holidays & Half Terms (2026–27 & 2027–28)
+            { start: '2027-01-01', end: '2027-01-04', label: 'Mari: Christmas Break (Norland Place)', type: 'mari' },
+            { start: '2027-02-12', end: '2027-02-12', label: 'Mari: Non-Pupil Day (Norland Place)', type: 'mari' },
+            { start: '2027-02-13', end: '2027-02-21', label: 'Mari: Spring Half Term (Norland Place)', type: 'mari' },
+            { start: '2027-03-25', end: '2027-04-19', label: 'Mari: Easter Holiday (Norland Place)', type: 'mari' },
+            { start: '2027-05-29', end: '2027-06-06', label: 'Mari: Summer Half Term (Norland Place)', type: 'mari' },
+            { start: '2027-07-08', end: '2027-09-02', label: 'Mari: Summer Holiday (Norland Place)', type: 'mari' },
+            { start: '2027-10-16', end: '2027-10-31', label: 'Mari: Autumn Half Term (Norland Place)', type: 'mari' },
+            { start: '2027-12-11', end: '2027-12-31', label: 'Mari: Christmas Break (Norland Place)', type: 'mari' },
+
+            // Esme — Pippa Pop-ins Nursery Holidays & Inset Days (Princedale Rd)
+            { start: '2027-01-01', end: '2027-01-05', label: 'Esme: Christmas Break / Inset (Pippa Pop-ins)', type: 'esme' },
+            { start: '2027-02-15', end: '2027-02-19', label: 'Esme: Spring Half Term (Pippa Pop-ins)', type: 'esme' },
+            { start: '2027-03-26', end: '2027-04-05', label: 'Esme: Easter Break & Inset (Pippa Pop-ins)', type: 'esme' },
+            { start: '2027-05-31', end: '2027-06-04', label: 'Esme: Summer Half Term (Pippa Pop-ins)', type: 'esme' },
+            { start: '2027-07-31', end: '2027-08-31', label: 'Esme: August Summer Break (Pippa Pop-ins)', type: 'esme' },
+
+            // Visitors Staying With Us
+            { start: '2027-02-18', end: '2027-03-03', label: 'Grandparents Visiting (Mary Virginia & Richard — UA934/UA17)', type: 'visitor' }
+        ];
+
+        const PERSONALIZED_DATA = {
+            members: [
+                { id: 'm1', name: 'Thao',    role: 'Parent',           initials: 'TN', color: 'indigo' },
+                { id: 'm2', name: 'Brendan', role: 'Parent',           initials: 'BK', color: 'teal' },
+                { id: 'm3', name: 'Mari',    role: 'Norland Place 1L', initials: 'MK', color: 'amber' },
+                { id: 'm4', name: 'Esme',    role: 'Pippa Pop-ins',    initials: 'EK', color: 'rose' }
+            ],
+            events: [
+                { id: 'e1',  title: 'Lucknam Park: Family Swim & Hideaway Playroom', date: '2026-12-21', time: '09:00', memberId: 'all', category: 'Family', location: 'Lucknam Park (Swim 9–11am & 3–6pm)' },
+                { id: 'e2',  title: 'Walled Garden Dinner (4 + High Chair)', date: '2026-12-21', time: '17:30', memberId: 'all', category: 'Family', location: 'Lucknam Park Hotel' },
+                { id: 'e3',  title: 'Lucknam Park Check-Out & Drive Home', date: '2026-12-24', time: '11:00', memberId: 'all', category: 'Family', location: 'Lucknam Park → Holland Park' },
+                { id: 'e4',  title: 'Mari: Spring Term & Piano Lessons Start', date: '2027-01-05', time: '08:30', memberId: 'm3', category: 'School', location: 'Norland Place School, W11 4UH' },
+                { id: 'e11', title: 'Esme: Spring Term Begins (Pippa Pop-ins)', date: '2027-01-06', time: '08:30', memberId: 'm4', category: 'School', location: '91–93 Princedale Road, W11 4NS' },
+                { id: 'e5',  title: 'Mari: Netball Skills Club (Mon, Pick up 4:30pm)', date: '2027-01-11', time: '15:30', memberId: 'm3', category: 'Activities', location: 'Norland Place — Door 164' },
+                { id: 'e6',  title: 'Mari: Football Club (Tue, Pick up 4:30pm)', date: '2027-01-12', time: '15:30', memberId: 'm3', category: 'Activities', location: 'Norland Place — Door 164' },
+                { id: 'e7',  title: 'Grandparents Arrive from EWR (UA934)', date: '2027-02-18', time: '20:35', memberId: 'all', category: 'Visitors', location: 'London Heathrow (Conf: HCYZWK)' },
+                { id: 'e8',  title: "Mari's 6th Birthday!", date: '2027-02-23', time: '08:00', memberId: 'm3', category: 'Birthday', location: 'Holland Park Home' },
+                { id: 'e9',  title: "Mari's 6th Birthday Party (Target Date)", date: '2027-02-27', time: '10:00', memberId: 'm3', category: 'Birthday', location: 'Ampersand Hotel / Local Venue' },
+                { id: 'e10', title: 'Grandparents Depart to EWR (UA17)', date: '2027-03-03', time: '12:00', memberId: 'all', category: 'Visitors', location: 'London Heathrow (Conf: HCYZWK)' },
+                { id: 'e12', title: 'Esme: Summer Term Begins (Pippa Pop-ins)', date: '2027-04-06', time: '08:30', memberId: 'm4', category: 'School', location: '91–93 Princedale Road, W11 4NS' },
+                { id: 'e13', title: 'Mari: Summer Term Begins (Norland Place)', date: '2027-04-20', time: '08:30', memberId: 'm3', category: 'School', location: 'Norland Place School, W11 4UH' },
+                { id: 'e14', title: 'Mari: Last Day of Summer Term', date: '2027-07-07', time: '15:30', memberId: 'm3', category: 'School', location: 'Norland Place School' },
+                { id: 'e15', title: "Esme's 3rd Birthday!", date: '2027-07-28', time: '08:00', memberId: 'm4', category: 'Birthday', location: 'Holland Park Home' },
+                { id: 'e16', title: 'Esme: Last Day of Summer Term (Pippa Pop-ins)', date: '2027-07-30', time: '17:30', memberId: 'm4', category: 'School', location: '91–93 Princedale Road' },
+                { id: 'e17', title: 'Mari: Autumn Term Begins (Year 2)', date: '2027-09-03', time: '08:30', memberId: 'm3', category: 'School', location: 'Norland Place School, W11 4UH' }
+            ],
+            chores: [
+                { id: 'c1', title: 'Reply to Raphael (Ampersand Hotel) & Matilda (Sharky + George) for Mari 6th bday', memberId: 'm1', due: 'This Week', points: 15, completed: false, createdAt: 10 },
+                { id: 'c2', title: 'Schedule Jan Friday meeting with Mr. Mattar (Norland Place)', memberId: 'm2', due: 'Early Jan', points: 10, completed: false, createdAt: 9 },
+                { id: 'c3', title: 'Pay Mari Spring Term school fees (£11,143.49 — via Chicago Partners)', memberId: 'm2', due: 'Jan 5', points: 20, completed: false, createdAt: 8 },
+                { id: 'c4', title: 'Confirm Ms. Koh Spring Term piano invoice payment (£395)', memberId: 'm2', due: 'Before Jan 5', points: 10, completed: false, createdAt: 7 },
+                { id: 'c5', title: 'Confirm Mari registration for Science Club (Wed) & Chelsea Ballet (Thu)', memberId: 'm1', due: 'Before Jan 11', points: 15, completed: false, createdAt: 6 },
+                { id: 'c6', title: 'Holiday reading & practice writing smaller neat letters', memberId: 'm3', due: 'This Week', points: 15, completed: false, createdAt: 5 },
+                { id: 'c7', title: 'Send decline note to Jaego’s House events team', memberId: 'm1', due: 'Done', points: 10, completed: true, createdAt: 4 }
+            ],
+            groceries: [
+                // Staples to top up after Lucknam Park return (Dec 24)
+                { id: 'g1', name: 'Yeo Valley Organic Whole Milk', qty: '1L', category: 'Dairy & Eggs', checked: false, createdAt: 12 },
+                { id: 'g2', name: 'MOMA Extra Creamy Oat Milk', qty: '2 x 750ml', category: 'Dairy & Eggs', checked: false, createdAt: 11 },
+                { id: 'g3', name: 'Clarence Court Burford Browns Eggs', qty: '2 x 10s', category: 'Dairy & Eggs', checked: false, createdAt: 10 },
+                { id: 'g4', name: 'Waitrose Seedless Easy Peelers', qty: '600g', category: 'Produce', checked: false, createdAt: 9 },
+                { id: 'g5', name: 'Duchy Organic Broccoli', qty: '350g', category: 'Produce', checked: false, createdAt: 8 },
+                { id: 'g6', name: 'Waitrose Perfectly Ripe Kiwis', qty: '4 pack', category: 'Produce', checked: false, createdAt: 7 },
+                // Items from Sunday Dec 20 Waitrose delivery (already stocked at home)
+                { id: 'g7', name: 'Northern Pasta Co. Radiatori', qty: '2 x 360g', category: 'Meat & Pantry', checked: true, createdAt: 6 },
+                { id: 'g8', name: 'Bold Bean Co. Organic White Beans', qty: '570g jar', category: 'Meat & Pantry', checked: true, createdAt: 5 },
+                { id: 'g9', name: 'Proper Chips Sea Salt Lentil Chips', qty: '2 multipacks', category: 'Meat & Pantry', checked: true, createdAt: 4 },
+                { id: 'g10', name: 'Waitrose Nitrite-Free Smoked Streaky Bacon', qty: '2 x 250g', category: 'Meat & Pantry', checked: true, createdAt: 3 },
+                { id: 'g11', name: 'Yeo Valley Organic Unsalted Butter', qty: '200g', category: 'Dairy & Eggs', checked: true, createdAt: 2 },
+                { id: 'g12', name: 'Highland Spring Still Water', qty: '3 x 12 packs', category: 'Household', checked: true, createdAt: 1 }
+            ],
+            meals: {
+                Monday:    { dinner: 'Walled Garden Dinner at Lucknam Park (5:30pm)', cookId: 'all', ingredients: '' },
+                Tuesday:   { dinner: 'Lucknam Park Estate Dining', cookId: 'all', ingredients: '' },
+                Wednesday: { dinner: 'Lucknam Park Family Dinner', cookId: 'all', ingredients: '' },
+                Thursday:  { dinner: 'Home to Holland Park: Radiatori Pasta & Creamy White Beans', cookId: 'm1', ingredients: 'Radiatori Pasta, White Beans, Garlic, Unsalted Butter' },
+                Friday:    { dinner: 'Christmas Day Feast', cookId: 'all', ingredients: 'Fennel, Broccoli, Root Ginger' },
+                Saturday:  { dinner: 'Molly Baz Club Recipe Night', cookId: 'm1', ingredients: 'Burford Brown Eggs, Smoked Streaky Bacon' },
+                Sunday:    { dinner: 'Easy Leftovers & Kids Baking (Gel Colouring Cookies)', cookId: 'm2', ingredients: 'Unsalted Butter, Gel Food Colouring' }
+            },
+            notes: [
+                {
+                    id: 'n1',
+                    title: 'Lucknam Park Stay (Dec 20–24)',
+                    content: 'Walled Garden Dinner: 5:30pm (Sun 20 & Mon 21, 4 + high chair).\nKids Swim: 9–11am & 3–6pm.\nHideaway Playroom open daily; bikes w/ child seat & trailer available.\nHotel Tel: +44 (0)1225 742 777',
+                    color: 'teal',
+                    pinned: true,
+                    authorId: 'm1',
+                    createdAt: 4
+                },
+                {
+                    id: 'n2',
+                    title: "Mari's Spring Term Clubs (Starts Jan 11)",
+                    content: 'Mon: Netball Skills (pick up 4:30pm, Door 164)\nTue: Football (pick up 4:30pm, Door 164)\nWed: Science Club (confirm w/ Little House of Science)\nThu: Chelsea Ballet (confirm)\nPiano: 10x 30min w/ Ms. Koh (starts Jan 5)',
+                    color: 'indigo',
+                    pinned: true,
+                    authorId: 'm1',
+                    createdAt: 3
+                },
+                {
+                    id: 'n3',
+                    title: "Mari's 6th Birthday Planning (Feb 27/28)",
+                    content: 'Est: ~20 kids, 30 adults (turns 6 on Feb 23!).\nAmpersand Hotel: £1,743.75 min spend (3 rooms, 2 hrs).\nSharky + George: £600 (2 hrs) — scavenger hunt / mystery.',
+                    color: 'rose',
+                    pinned: true,
+                    authorId: 'm1',
+                    createdAt: 2
+                },
+                {
+                    id: 'n4',
+                    title: 'Grandparents Visit (Feb 18 – Mar 3)',
+                    content: 'Mary Virginia & Richard Kelly Jr.\nUnited Conf: HCYZWK\nArrive: Thu Feb 18, 8:35pm LHR (UA934)\nDepart: Wed Mar 3, 12:00pm LHR (UA17)',
+                    color: 'amber',
+                    pinned: false,
+                    authorId: 'm2',
+                    createdAt: 1
+                }
+            ],
+            expenses: [
+                { id: 'x1', title: 'Norland Place Spring Term Fees (Mari 1L)', amount: 11143.49, category: 'Kids & School', paidBy: 'm2', date: '2026-12-14', note: 'Inv #18668 — due 1st day of term (Jan 5)', createdAt: 4 },
+                { id: 'x2', title: 'Spring 2027 Piano Lessons (Serene Koh)', amount: 395.00, category: 'Kids & School', paidBy: 'm2', date: '2026-12-12', note: '10 x 30min lessons (5 Jan–24 Mar)', createdAt: 3 },
+                { id: 'x3', title: 'Waitrose Grocery Delivery', amount: 79.41, category: 'Groceries', paidBy: 'm1', date: '2026-12-20', note: 'Order #1073102700 — 26 items to W11 3RS', createdAt: 2 },
+                { id: 'x4', title: 'THE CLUB by Molly Baz (Monthly)', amount: 4.35, category: 'Dining', paidBy: 'm1', date: '2026-12-16', note: '$5.46 USD recipe subscription', createdAt: 1 }
+            ],
+            // Sample queue for events automatically detected from Gmail via hearth_email_sync.gs
+            pendingEvents: [
+                {
+                    id: 'pe_sample_1',
+                    title: 'Mari: Little House of Science Club (Wed)',
+                    date: '2027-01-13',
+                    time: '15:30',
+                    memberId: 'm3',
+                    category: 'Activities',
+                    location: 'Norland Place School — Science Room',
+                    sourceSubject: 'Spring Term Science Club Confirmation',
+                    sourceFrom: 'Little House of Science',
+                    createdAt: 2
+                },
+                {
+                    id: 'pe_sample_2',
+                    title: 'Esme: Pippa Pop-ins Parents Coffee Morning',
+                    date: '2027-01-15',
+                    time: '09:00',
+                    memberId: 'm4',
+                    category: 'School',
+                    location: '91–93 Princedale Road, W11 4NS',
+                    sourceSubject: 'Welcome Back & January Dates — Pippa Pop-ins',
+                    sourceFrom: 'Pippa Pop-ins Nursery',
+                    createdAt: 1
+                }
+            ]
+        };
+
+        // --- Application State ---
+        const state = {
+            activeTab: 'dashboard',
+            calendarView: 'year2027', // 'year2027' | 'agenda'
+            calendarLayers: { mari: true, esme: true, holiday: true, visitor: true, events: true },
+            selectedMemberId: 'all',
+            choreFilter: 'all',
+            expenseCategoryFilter: 'all',
+            syncStatus: 'connecting',
+            userId: null,
+            members: [...PERSONALIZED_DATA.members],
+            events: [...PERSONALIZED_DATA.events],
+            pendingEvents: [...PERSONALIZED_DATA.pendingEvents],
+            chores: [...PERSONALIZED_DATA.chores],
+            groceries: [...PERSONALIZED_DATA.groceries],
+            meals: { ...PERSONALIZED_DATA.meals },
+            notes: [...PERSONALIZED_DATA.notes],
+            expenses: [...PERSONALIZED_DATA.expenses]
+        };
+
+        // --- Cloud Sync References ---
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'kelly-nguyen-hearth';
+        const DEFAULT_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyA-M-jG4tFKCeAXevfxDHUp6mdDr4dNcBE",
+            authDomain: "nguyen-kelly-family-planning.firebaseapp.com",
+            projectId: "nguyen-kelly-family-planning",
+            storageBucket: "nguyen-kelly-family-planning.firebasestorage.app",
+            messagingSenderId: "547739694435",
+            appId: "1:547739694435:web:603fc99a580302f8b34f56",
+            measurementId: "G-FPJPYLS644"
+        };
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let cloudEnabled = false;
+
+        function familyCol(name) {
+            return collection(db, 'artifacts', appId, 'public', 'data', name);
+        }
+        function familyDoc(name, id) {
+            return doc(db, 'artifacts', appId, 'public', 'data', name, id);
+        }
+
+        function updateSyncUI() {
+            const sDot = document.getElementById('sidebar-sync-dot');
+            const sText = document.getElementById('sidebar-sync-text');
+            const mDot = document.getElementById('mobile-sync-dot');
+            const mText = document.getElementById('mobile-sync-text');
+
+            if (state.syncStatus === 'synced') {
+                if (sDot) sDot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+                if (sText) sText.textContent = 'Live Sync Active';
+                if (mDot) mDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
+                if (mText) mText.textContent = 'Live';
+            } else if (state.syncStatus === 'offline') {
+                if (sDot) sDot.className = 'w-2 h-2 rounded-full bg-slate-400 shrink-0';
+                if (sText) sText.textContent = 'Local Session';
+                if (mDot) mDot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400';
+                if (mText) mText.textContent = 'Local';
+            } else {
+                if (sDot) sDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
+                if (sText) sText.textContent = 'Connecting...';
+                if (mDot) mDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse';
+                if (mText) mText.textContent = 'Sync';
+            }
+        }
+
+        async function initCloudSync() {
+            try {
+                const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
+                    ? JSON.parse(__firebase_config)
+                    : DEFAULT_FIREBASE_CONFIG;
+
+                if (!firebaseConfig || !firebaseConfig.projectId) {
+                    state.syncStatus = 'offline';
+                    updateSyncUI();
+                    return;
+                }
+
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // Authenticate first before any Firestore read/write
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) return;
+                state.userId = currentUser.uid;
+                cloudEnabled = true;
+
+                // Seed or migrate from old generic placeholder data to Kelly-Nguyen data once
+                const initRef = familyDoc('meta', 'initialized');
+                const initSnap = await getDoc(initRef);
+                if (!initSnap.exists() || initSnap.data()?.profileVersion !== FAMILY_PROFILE_VERSION) {
+                    await seedPersonalizedData();
+                }
+
+                subscribeToFamilyData();
+                state.syncStatus = 'synced';
+                updateSyncUI();
+                showToast('Synced Kelly-Nguyen family organizer!');
+            } catch (err) {
+                console.error('Sync initialization error:', err);
+                state.syncStatus = 'offline';
+                updateSyncUI();
+                showToast('Running in local mode (sync unavailable).', 'error');
+            }
+        }
+
+        async function seedPersonalizedData() {
+            if (!currentUser || !db) return;
+            const writes = [];
+            PERSONALIZED_DATA.members.forEach(m => writes.push(setDoc(familyDoc('members', m.id), m)));
+            PERSONALIZED_DATA.events.forEach(e => writes.push(setDoc(familyDoc('events', e.id), e)));
+            PERSONALIZED_DATA.pendingEvents.forEach(pe => writes.push(setDoc(familyDoc('pendingEvents', pe.id), pe)));
+            PERSONALIZED_DATA.chores.forEach(c => writes.push(setDoc(familyDoc('chores', c.id), c)));
+            PERSONALIZED_DATA.groceries.forEach(g => writes.push(setDoc(familyDoc('groceries', g.id), g)));
+            PERSONALIZED_DATA.notes.forEach(n => writes.push(setDoc(familyDoc('notes', n.id), n)));
+            PERSONALIZED_DATA.expenses.forEach(x => writes.push(setDoc(familyDoc('expenses', x.id), x)));
+            DAYS_OF_WEEK.forEach(day => {
+                writes.push(setDoc(familyDoc('meals', day), { day, ...PERSONALIZED_DATA.meals[day] }));
+            });
+            writes.push(setDoc(familyDoc('meta', 'initialized'), {
+                profileVersion: FAMILY_PROFILE_VERSION,
+                updatedAt: Date.now(),
+                updatedBy: currentUser.uid
+            }));
+            await Promise.all(writes);
+        }
+
+        function subscribeToFamilyData() {
+            if (!currentUser || !db) return;
+            const onErr = (label) => (err) => {
+                console.error(`Snapshot error (${label}):`, err);
+            };
+
+            onSnapshot(familyCol('members'), (snap) => {
+                state.members = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderApp();
+            }, onErr('members'));
+
+            onSnapshot(familyCol('events'), (snap) => {
+                state.events = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderApp();
+            }, onErr('events'));
+
+            onSnapshot(familyCol('pendingEvents'), (snap) => {
+                state.pendingEvents = snap.docs
+                    .map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderApp();
+            }, onErr('pendingEvents'));
+
+            onSnapshot(familyCol('chores'), (snap) => {
+                state.chores = snap.docs
+                    .map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderApp();
+            }, onErr('chores'));
+
+            onSnapshot(familyCol('groceries'), (snap) => {
+                state.groceries = snap.docs
+                    .map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderApp();
+            }, onErr('groceries'));
+
+            onSnapshot(familyCol('meals'), (snap) => {
+                const nextMeals = {};
+                DAYS_OF_WEEK.forEach(d => {
+                    nextMeals[d] = { dinner: '', cookId: 'all', ingredients: '' };
+                });
+                snap.docs.forEach(d => {
+                    const data = d.data();
+                    nextMeals[d.id] = {
+                        dinner: data.dinner || '',
+                        cookId: data.cookId || 'all',
+                        ingredients: data.ingredients || ''
+                    };
+                });
+                state.meals = nextMeals;
+                renderApp();
+            }, onErr('meals'));
+
+            onSnapshot(familyCol('notes'), (snap) => {
+                state.notes = snap.docs
+                    .map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderApp();
+            }, onErr('notes'));
+
+            onSnapshot(familyCol('expenses'), (snap) => {
+                state.expenses = snap.docs
+                    .map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+                renderApp();
+            }, onErr('expenses'));
+        }
+
+        // --- Cloud Write Wrappers ---
+        async function saveItem(colName, id, data) {
+            if (cloudEnabled && currentUser && db) {
+                try {
+                    await setDoc(familyDoc(colName, id), data);
+                } catch (err) {
+                    console.error(`Failed to save ${colName}:`, err);
+                    showToast('Could not sync change to cloud.', 'error');
+                }
+            }
+        }
+
+        async function patchItem(colName, id, updates) {
+            if (cloudEnabled && currentUser && db) {
+                try {
+                    await updateDoc(familyDoc(colName, id), updates);
+                } catch (err) {
+                    console.error(`Failed to update ${colName}:`, err);
+                    showToast('Could not sync update.', 'error');
+                }
+            }
+        }
+
+        async function removeItem(colName, id) {
+            if (cloudEnabled && currentUser && db) {
+                try {
+                    await deleteDoc(familyDoc(colName, id));
+                } catch (err) {
+                    console.error(`Failed to delete ${colName}:`, err);
+                    showToast('Could not sync deletion.', 'error');
+                }
+            }
+        }
+
+        // --- Navigation Configuration ---
+        const NAV_ITEMS = [
+            {
+                id: 'dashboard', label: 'Overview', mobileLabel: 'Home',
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>`
+            },
+            {
+                id: 'calendar', label: 'Schedule', mobileLabel: 'Calendar',
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>`
+            },
+            {
+                id: 'chores', label: 'Chores & Tasks', mobileLabel: 'Tasks',
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+            },
+            {
+                id: 'groceries', label: 'Waitrose & Shop', mobileLabel: 'Shop',
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/></svg>`
+            },
+            {
+                id: 'expenses', label: 'Family Costs', mobileLabel: 'Costs',
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>`
+            },
+            {
+                id: 'meals', label: 'Meal Planner', mobileLabel: 'Meals',
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.87c1.355 0 2.697.055 4.024.165C17.155 8.51 18 9.473 18 10.608v2.513m-3-4.87v-1.5m-6 1.5v-1.5m12 9.75l-1.5.75a3.354 3.354 0 01-3 0 3.354 3.354 0 00-3 0 3.354 3.354 0 01-3 0 3.354 3.354 0 00-3 0 3.354 3.354 0 01-3 0L3 16.5m15-3.38a48.474 48.474 0 00-6-.37c-2.032 0-4.034.125-6 .37m12 0c.39.049.777.102 1.163.16 1.07.16 1.837 1.094 1.837 2.175v5.17c0 .62-.504 1.124-1.125 1.124H4.125A1.125 1.125 0 013 20.625v-5.17c0-1.08.768-2.014 1.837-2.174A47.78 47.78 0 016 13.12M12.265 3.11a.375.375 0 11-.53 0L12 2.845l.265.265zm-3 0a.375.375 0 11-.53 0L9 2.845l.265.265zm6 0a.375.375 0 11-.53 0L15 2.845l.265.265z"/></svg>`
+            },
+            {
+                id: 'notes', label: 'Bulletin Board', mobileLabel: 'Notes',
+                icon: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/></svg>`
+            }
+        ];
+
+        // --- Helper Functions ---
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function formatCurrency(val) {
+            const num = Number(val) || 0;
+            return '£' + num.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+
+        function getMember(memberId) {
+            if (memberId === 'all') {
+                return { id: 'all', name: 'Everyone', initials: 'ALL', color: 'slate' };
+            }
+            return state.members.find(m => m.id === memberId) || { id: 'all', name: 'Everyone', initials: 'ALL', color: 'slate' };
+        }
+
+        function getMemberBadge(memberId, size = 'sm') {
+            const member = getMember(memberId);
+            const c = MEMBER_COLORS[member.color] || MEMBER_COLORS.slate;
+            const sizeClass = size === 'xs' ? 'text-[11px] px-2 py-0.5' : 'text-xs px-2.5 py-1';
+            return `<span class="inline-flex items-center gap-1.5 font-semibold rounded-full ${c.bg} ${c.text} ${sizeClass}">
+                <span class="w-1.5 h-1.5 rounded-full ${c.dot}"></span>
+                ${escapeHTML(member.name)}
+            </span>`;
+        }
+
+        function formatFriendlyDate(isoStr) {
+            if (isoStr === TODAY_ISO) return 'Today';
+            if (isoStr === TOMORROW_ISO) return 'Tomorrow';
+            try {
+                const [y, m, d] = isoStr.split('-').map(Number);
+                const dateObj = new Date(y, m - 1, d);
+                return dateObj.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+            } catch (err) {
+                return isoStr;
+            }
+        }
+
+        function getTodayDayName() {
+            const dayIdx = today.getDay();
+            return dayIdx === 0 ? 'Sunday' : DAYS_OF_WEEK[dayIdx - 1];
+        }
+
+        function generateId(prefix) {
+            return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bg = type === 'error' ? 'bg-rose-600' : 'bg-slate-900';
+            toast.className = `${bg} text-white text-sm font-medium px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2.5 animate-fade-in pointer-events-auto`;
+            toast.innerHTML = `
+                <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                <span>${escapeHTML(message)}</span>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(6px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 250);
+            }, 2600);
+        }
+
+        // --- Core Rendering Functions ---
+        function renderNavigation() {
+            const desktopNav = document.getElementById('desktop-nav');
+            const mobileNav = document.getElementById('mobile-nav');
+            const pageTitle = document.getElementById('page-title');
+
+            const activeItem = NAV_ITEMS.find(i => i.id === state.activeTab);
+            if (pageTitle && activeItem) pageTitle.textContent = activeItem.label;
+
+            desktopNav.innerHTML = NAV_ITEMS.map(item => {
+                const isActive = item.id === state.activeTab;
+                return `
+                    <button onclick="switchTab('${item.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${
+                        isActive
+                            ? 'bg-indigo-50 text-indigo-700 shadow-xs'
+                            : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900'
+                    }">
+                        <span class="${isActive ? 'text-indigo-600' : 'text-slate-400'}">${item.icon}</span>
+                        <span>${item.label}</span>
+                    </button>
+                `;
+            }).join('');
+
+            mobileNav.innerHTML = NAV_ITEMS.map(item => {
+                const isActive = item.id === state.activeTab;
+                return `
+                    <button onclick="switchTab('${item.id}')" class="flex-1 flex flex-col items-center justify-center py-1 px-1 rounded-xl min-w-[46px] transition ${
+                        isActive ? 'text-indigo-600' : 'text-slate-400 hover:text-slate-600'
+                    }">
+                        <div class="${isActive ? 'bg-indigo-50 px-2.5 py-1 rounded-full' : 'py-1'} transition">
+                            ${item.icon}
+                        </div>
+                        <span class="text-[10px] font-semibold mt-0.5 truncate">${item.mobileLabel}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderSidebarMembers() {
+            const container = document.getElementById('sidebar-members');
+            container.innerHTML = state.members.map(m => {
+                const c = MEMBER_COLORS[m.color] || MEMBER_COLORS.slate;
+                const activeChores = state.chores.filter(ch => ch.memberId === m.id && !ch.completed).length;
+                return `
+                    <button onclick="selectMemberFilter('${m.id}')" class="w-full flex items-center justify-between px-2.5 py-2 rounded-xl hover:bg-white transition text-left ${state.selectedMemberId === m.id ? 'bg-white ring-1 ring-slate-200 shadow-xs' : ''}">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-7 h-7 rounded-full ${c.bg} ${c.text} text-xs font-bold flex items-center justify-center">${escapeHTML(m.initials)}</div>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-800 leading-tight">${escapeHTML(m.name)}</p>
+                                <p class="text-[10px] text-slate-400">${escapeHTML(m.role)}</p>
+                            </div>
+                        </div>
+                        ${activeChores > 0 ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200/70 text-slate-600">${activeChores}</span>` : ''}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderMemberFilterBar() {
+            const bar = document.getElementById('member-filter-bar');
+            if (state.activeTab === 'groceries') {
+                bar.classList.add('hidden');
+                return;
+            }
+            bar.classList.remove('hidden');
+
+            const allActive = state.selectedMemberId === 'all';
+            let html = `
+                <button onclick="selectMemberFilter('all')" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold transition border ${
+                    allActive
+                        ? 'bg-slate-900 text-white border-slate-900 shadow-xs'
+                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                }">
+                    Everyone
+                </button>
+            `;
+
+            html += state.members.map(m => {
+                const isSelected = state.selectedMemberId === m.id;
+                const c = MEMBER_COLORS[m.color] || MEMBER_COLORS.slate;
+                return `
+                    <button onclick="selectMemberFilter('${m.id}')" class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold transition border ${
+                        isSelected
+                            ? `${c.bg} ${c.text} ${c.border} ring-2 ${c.ring}/30 shadow-xs`
+                            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                    }">
+                        <span class="w-2 h-2 rounded-full ${c.dot}"></span>
+                        ${escapeHTML(m.name)}
+                    </button>
+                `;
+            }).join('');
+
+            bar.innerHTML = html;
+        }
+
+        // --- View Renderers ---
+
+        function renderPendingEmailBanner() {
+            if (!state.pendingEvents || state.pendingEvents.length === 0) return '';
+            return `
+                <section class="bg-gradient-to-br from-amber-50 to-orange-50/70 rounded-3xl border border-amber-200/90 p-4 sm:p-5 shadow-xs space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-xs shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-amber-950">New Events Detected from Email (${state.pendingEvents.length})</h4>
+                                <p class="text-xs text-amber-800/80">Review and approve to add them to the shared Kelly-Nguyen calendar.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2.5">
+                        ${state.pendingEvents.map(pe => `
+                            <div class="bg-white rounded-2xl border border-amber-200/70 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-100 text-amber-900">${escapeHTML(pe.sourceFrom || 'Gmail Sync')}</span>
+                                        <span class="text-xs font-bold text-indigo-700">${formatFriendlyDate(pe.date)} &bull; ${escapeHTML(pe.time || '09:00')}</span>
+                                        ${getMemberBadge(pe.memberId || 'all', 'xs')}
+                                    </div>
+                                    <p class="text-sm font-bold text-slate-900">${escapeHTML(pe.title)}</p>
+                                    ${pe.location ? `<p class="text-xs text-slate-500 mt-0.5">${escapeHTML(pe.location)}</p>` : ''}
+                                    ${pe.sourceSubject ? `<p class="text-[11px] text-slate-400 mt-1 truncate">Email: "${escapeHTML(pe.sourceSubject)}"</p>` : ''}
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <button onclick="approvePendingEvent('${pe.id}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition">
+                                        Approve
+                                    </button>
+                                    <button onclick="editPendingEvent('${pe.id}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                                        Edit
+                                    </button>
+                                    <button onclick="dismissPendingEvent('${pe.id}')" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" aria-label="Dismiss email event">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderDashboard() {
+            const memberFilter = state.selectedMemberId;
+            const filteredEvents = state.events
+                .filter(e => memberFilter === 'all' || e.memberId === memberFilter || e.memberId === 'all')
+                .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+            const todayEvents = filteredEvents.filter(e => e.date === TODAY_ISO);
+            const filteredChores = state.chores.filter(c => memberFilter === 'all' || c.memberId === memberFilter);
+            const pendingChores = filteredChores.filter(c => !c.completed);
+            const completedChoresCount = filteredChores.filter(c => c.completed).length;
+            const uncheckedGroceries = state.groceries.filter(g => !g.checked);
+            const filteredExpenses = state.expenses.filter(x => memberFilter === 'all' || x.paidBy === memberFilter);
+            const totalSpend = filteredExpenses.reduce((sum, x) => sum + (Number(x.amount) || 0), 0);
+            const todayName = getTodayDayName();
+            const tonightMeal = state.meals[todayName] || { dinner: 'Not planned yet', cookId: 'all' };
+            const pinnedNotes = state.notes.filter(n => n.pinned);
+
+            return `
+                <div class="space-y-6">
+                    <!-- Pending Email Sync Approval Queue -->
+                    ${renderPendingEmailBanner()}
+
+                    <!-- Welcome Banner -->
+                    <div class="bg-gradient-to-r from-indigo-600 via-indigo-600 to-violet-600 rounded-3xl p-6 text-white shadow-lg shadow-indigo-200/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <p class="text-indigo-100 text-xs font-semibold uppercase tracking-wider">Holland Park &bull; Family Command Center</p>
+                            <h3 class="text-2xl font-bold mt-1">Welcome, Kelly-Nguyen Family!</h3>
+                            <p class="text-indigo-100 text-sm mt-1">You have <span class="font-bold text-white">${todayEvents.length} events</span> today, <span class="font-bold text-white">${pendingChores.length} open tasks</span>, and <span class="font-bold text-white">${formatCurrency(totalSpend)}</span> logged in family costs.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="openModal('event')" class="bg-white/15 hover:bg-white/25 backdrop-blur-xs text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition">+ Event</button>
+                            <button onclick="openModal('expense')" class="bg-white/15 hover:bg-white/25 backdrop-blur-xs text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition">+ Cost</button>
+                            <button onclick="openModal('chore')" class="bg-white text-indigo-700 hover:bg-indigo-50 text-xs font-semibold px-4 py-2.5 rounded-xl shadow-xs transition">+ Task</button>
+                        </div>
+                    </div>
+
+                    <!-- Summary Stat Cards -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                        <div onclick="switchTab('calendar')" class="cursor-pointer bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/70 shadow-xs hover:border-indigo-200 transition">
+                            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Today's Events</p>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">${todayEvents.length}</p>
+                            <p class="text-xs text-indigo-600 font-medium mt-1">View schedule &rarr;</p>
+                        </div>
+                        <div onclick="switchTab('chores')" class="cursor-pointer bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/70 shadow-xs hover:border-emerald-200 transition">
+                            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Tasks Done</p>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">${completedChoresCount}<span class="text-base font-semibold text-slate-400">/${filteredChores.length}</span></p>
+                            <p class="text-xs text-emerald-600 font-medium mt-1">${pendingChores.length} open &rarr;</p>
+                        </div>
+                        <div onclick="switchTab('expenses')" class="cursor-pointer bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/70 shadow-xs hover:border-amber-200 transition">
+                            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Family Costs</p>
+                            <p class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 truncate">${formatCurrency(totalSpend)}</p>
+                            <p class="text-xs text-amber-600 font-medium mt-1">${filteredExpenses.length} logged &rarr;</p>
+                        </div>
+                        <div onclick="switchTab('meals')" class="cursor-pointer bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/70 shadow-xs hover:border-rose-200 transition">
+                            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide">Dinner (${todayName.slice(0,3)})</p>
+                            <p class="text-sm sm:text-base font-bold text-slate-900 mt-1.5 line-clamp-2 leading-snug">${escapeHTML(tonightMeal.dinner || 'Not planned yet')}</p>
+                            <p class="text-xs text-rose-600 font-medium mt-1">${uncheckedGroceries.length} on Waitrose list &rarr;</p>
+                        </div>
+                    </div>
+
+                    <!-- Two Column Overview -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Upcoming Schedule Card -->
+                        <section class="bg-white rounded-3xl border border-slate-200/70 shadow-xs p-5 sm:p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="font-bold text-slate-900 text-base">Upcoming Schedule</h4>
+                                <button onclick="switchTab('calendar')" class="text-xs font-semibold text-indigo-600 hover:underline">See all</button>
+                            </div>
+                            ${filteredEvents.length === 0 ? `
+                                <div class="text-center py-8 text-slate-400 text-sm">No upcoming events for this filter.</div>
+                            ` : `
+                                <div class="space-y-3">
+                                    ${filteredEvents.slice(0, 4).map(ev => `
+                                        <div class="flex items-start gap-3.5 p-3 rounded-2xl bg-slate-50/80 border border-slate-100">
+                                            <div class="text-center bg-white px-2.5 py-1.5 rounded-xl border border-slate-200/70 shrink-0 min-w-[68px]">
+                                                <p class="text-[10px] font-bold uppercase text-indigo-600">${formatFriendlyDate(ev.date)}</p>
+                                                <p class="text-xs font-bold text-slate-800 mt-0.5">${escapeHTML(ev.time)}</p>
+                                            </div>
+                                            <div class="min-w-0 flex-1">
+                                                <p class="text-sm font-semibold text-slate-900 truncate">${escapeHTML(ev.title)}</p>
+                                                <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                                                    ${getMemberBadge(ev.memberId, 'xs')}
+                                                    ${ev.location ? `<span class="text-[11px] text-slate-500 truncate">${escapeHTML(ev.location)}</span>` : ''}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `}
+                        </section>
+
+                        <!-- Active Tasks Card -->
+                        <section class="bg-white rounded-3xl border border-slate-200/70 shadow-xs p-5 sm:p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="font-bold text-slate-900 text-base">Up Next: Family Tasks</h4>
+                                <button onclick="switchTab('chores')" class="text-xs font-semibold text-indigo-600 hover:underline">Manage</button>
+                            </div>
+                            ${pendingChores.length === 0 ? `
+                                <div class="text-center py-8 text-emerald-600 font-medium text-sm">All tasks completed! Great teamwork!</div>
+                            ` : `
+                                <div class="space-y-2.5">
+                                    ${pendingChores.slice(0, 4).map(ch => `
+                                        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50/80 border border-slate-100">
+                                            <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
+                                                <input type="checkbox" onchange="toggleChore('${ch.id}')" class="w-5 h-5 rounded-lg border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0">
+                                                <div class="min-w-0">
+                                                    <p class="text-sm font-semibold text-slate-800 truncate">${escapeHTML(ch.title)}</p>
+                                                    <div class="flex items-center gap-2 mt-1">
+                                                        ${getMemberBadge(ch.memberId, 'xs')}
+                                                        <span class="text-[11px] text-slate-400">Due ${escapeHTML(ch.due)}</span>
+                                                    </div>
+                                                </div>
+                                            </label>
+                                            <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full shrink-0">+${ch.points} pts</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `}
+                        </section>
+                    </div>
+
+                    <!-- Pinned Notes Strip -->
+                    ${pinnedNotes.length > 0 ? `
+                        <section>
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="font-bold text-slate-900 text-base">Pinned Family Notes</h4>
+                                <button onclick="switchTab('notes')" class="text-xs font-semibold text-indigo-600 hover:underline">Open board</button>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                ${pinnedNotes.map(n => renderNoteCard(n, true)).join('')}
+                            </div>
+                        </section>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function renderCalendar() {
+            const memberFilter = state.selectedMemberId;
+            const filtered = state.events
+                .filter(e => memberFilter === 'all' || e.memberId === memberFilter || e.memberId === 'all')
+                .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+            const headerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900">Kelly-Nguyen Schedule & 2027 Planner</h3>
+                        <p class="text-sm text-slate-500">Norland Place (Mari), Pippa Pop-ins (Esme), UK Bank Holidays, visitors & family dates.</p>
+                    </div>
+                    <div class="flex items-center gap-2 self-start sm:self-auto">
+                        <div class="inline-flex rounded-xl bg-slate-200/70 p-1">
+                            <button onclick="setCalendarView('year2027')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.calendarView === 'year2027' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'}">2027 Year</button>
+                            <button onclick="setCalendarView('agenda')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.calendarView === 'agenda' ? 'bg-white text-indigo-700 shadow-xs' : 'text-slate-600 hover:text-slate-900'}">Agenda</button>
+                        </div>
+                        <button onclick="openModal('event')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl shadow-sm transition">
+                            + Event
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            if (state.calendarView === 'year2027') {
+                return `<div class="space-y-5">${headerHTML}${renderPendingEmailBanner()}${renderAnnualCalendar2027(filtered)}</div>`;
+            }
+
+            const grouped = {};
+            filtered.forEach(ev => {
+                if (!grouped[ev.date]) grouped[ev.date] = [];
+                grouped[ev.date].push(ev);
+            });
+            const sortedDates = Object.keys(grouped).sort();
+
+            return `
+                <div class="space-y-6">
+                    ${headerHTML}
+                    ${renderPendingEmailBanner()}
+
+                    ${sortedDates.length === 0 ? `
+                        <div class="bg-white rounded-3xl border border-slate-200/70 p-12 text-center">
+                            <p class="text-slate-500 font-medium">No events scheduled yet.</p>
+                            <button onclick="openModal('event')" class="mt-3 text-sm font-semibold text-indigo-600 hover:underline">Add your first event</button>
+                        </div>
+                    ` : sortedDates.map(dateStr => `
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full ${dateStr === TODAY_ISO ? 'bg-indigo-600 text-white' : 'bg-slate-200/70 text-slate-600'}">
+                                    ${formatFriendlyDate(dateStr)}
+                                </span>
+                                <span class="text-xs text-slate-400 font-medium">${dateStr}</span>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                ${grouped[dateStr].map(ev => {
+                                    const m = getMember(ev.memberId);
+                                    const c = MEMBER_COLORS[m.color] || MEMBER_COLORS.slate;
+                                    return `
+                                        <div class="bg-white rounded-2xl border border-slate-200/70 p-4 shadow-xs flex items-start justify-between gap-3 hover:border-slate-300 transition">
+                                            <div class="flex items-start gap-3.5 min-w-0">
+                                                <div class="w-1.5 self-stretch rounded-full ${c.dot} shrink-0"></div>
+                                                <div class="min-w-0">
+                                                    <div class="flex items-center gap-2">
+                                                        <span class="text-xs font-bold text-slate-500">${escapeHTML(ev.time)}</span>
+                                                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHTML(ev.category)}</span>
+                                                    </div>
+                                                    <h4 class="text-base font-bold text-slate-900 mt-1">${escapeHTML(ev.title)}</h4>
+                                                    ${ev.location ? `<p class="text-xs text-slate-500 mt-0.5">${escapeHTML(ev.location)}</p>` : ''}
+                                                    <div class="mt-2.5">${getMemberBadge(ev.memberId, 'xs')}</div>
+                                                </div>
+                                            </div>
+                                            <button onclick="deleteEvent('${ev.id}')" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition shrink-0" aria-label="Delete event">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/></svg>
+                                            </button>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function getDay2027Details(isoDate, filteredEvents) {
+            const matches = CALENDAR_2027_RANGES.filter(r => isoDate >= r.start && isoDate <= r.end);
+            const events = filteredEvents.filter(e => e.date === isoDate);
+            return {
+                holiday: matches.find(m => m.type === 'holiday') || null,
+                mariBreak: matches.find(m => m.type === 'mari') || null,
+                esmeBreak: matches.find(m => m.type === 'esme') || null,
+                visitor: matches.find(m => m.type === 'visitor') || null,
+                events
+            };
+        }
+
+        function renderAnnualCalendar2027(filteredEvents) {
+            const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+            const layers = state.calendarLayers;
+
+            const layerPills = [
+                { key: 'mari',    label: 'Mari Breaks (Norland)',  dot: 'bg-amber-400',  activeCls: 'bg-amber-50 text-amber-900 border-amber-300' },
+                { key: 'esme',    label: 'Esme Breaks (Pippa)',    dot: 'bg-rose-400',   activeCls: 'bg-rose-50 text-rose-900 border-rose-300' },
+                { key: 'holiday', label: 'UK Bank Holidays',       dot: 'bg-red-600',    activeCls: 'bg-red-50 text-red-800 border-red-300' },
+                { key: 'visitor', label: 'Visitors Staying',       dot: 'bg-teal-500',   activeCls: 'bg-teal-50 text-teal-900 border-teal-300' },
+                { key: 'events',  label: 'Birthdays & Events',     dot: 'bg-indigo-600', activeCls: 'bg-indigo-50 text-indigo-900 border-indigo-300' }
+            ];
+
+            const legendHTML = `
+                <div class="bg-white rounded-2xl border border-slate-200/70 p-3.5 shadow-xs space-y-2.5">
+                    <div class="flex items-center justify-between flex-wrap gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">2027 Calendar Layers (Click to toggle &bull; Tap any day for details)</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        ${layerPills.map(p => `
+                            <button onclick="toggleCalendarLayer('${p.key}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+                                layers[p.key] ? p.activeCls : 'bg-slate-50 text-slate-400 border-slate-200 opacity-60'
+                            }">
+                                <span class="w-2 h-2 rounded-full ${p.dot}"></span>
+                                ${p.label}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            const monthCardsHTML = months.map((monthName, monthIdx) => {
+                const firstDay = new Date(2027, monthIdx, 1);
+                const daysInMonth = new Date(2027, monthIdx + 1, 0).getDate();
+                const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
+                const monthPrefix = `2027-${String(monthIdx + 1).padStart(2, '0')}`;
+                const monthStart = `${monthPrefix}-01`;
+                const monthEnd = `${monthPrefix}-${String(daysInMonth).padStart(2, '0')}`;
+
+                let cells = '';
+                for (let i = 0; i < startOffset; i++) {
+                    cells += `<div class="h-9"></div>`;
+                }
+
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const iso = `${monthPrefix}-${String(d).padStart(2, '0')}`;
+                    const info = getDay2027Details(iso, filteredEvents);
+                    const isWeekend = ((startOffset + d - 1) % 7) >= 5;
+
+                    const showHoliday = layers.holiday && info.holiday;
+                    const showMari = layers.mari && info.mariBreak;
+                    const showEsme = layers.esme && info.esmeBreak;
+                    const showVisitor = layers.visitor && info.visitor;
+                    const showEvents = layers.events && info.events.length > 0;
+
+                    let bgClass = isWeekend ? 'bg-slate-50/70 text-slate-400' : 'text-slate-700 hover:bg-slate-100';
+                    if (showHoliday) bgClass = 'bg-red-100 text-red-900 font-bold ring-1 ring-red-300';
+                    else if (showVisitor) bgClass = 'bg-teal-100/90 text-teal-950 font-semibold';
+                    else if (showMari && showEsme) bgClass = 'bg-gradient-to-br from-amber-100 to-rose-100 text-slate-900 font-semibold';
+                    else if (showMari) bgClass = 'bg-amber-100/80 text-amber-950';
+                    else if (showEsme) bgClass = 'bg-rose-100/80 text-rose-950';
+
+                    const dots = [];
+                    if (showEvents) dots.push('<span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>');
+                    if (showVisitor && showHoliday) dots.push('<span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>');
+                    if (showMari && !bgClass.includes('amber')) dots.push('<span class="w-1 h-1 rounded-full bg-amber-500"></span>');
+                    if (showEsme && !bgClass.includes('rose')) dots.push('<span class="w-1 h-1 rounded-full bg-rose-500"></span>');
+
+                    cells += `
+                        <button onclick="openDay2027Modal('${iso}')" class="h-9 rounded-lg flex flex-col items-center justify-center text-xs transition relative ${bgClass}">
+                            <span class="leading-none">${d}</span>
+                            ${dots.length > 0 ? `<span class="flex items-center gap-0.5 mt-0.5">${dots.join('')}</span>` : ''}
+                        </button>
+                    `;
+                }
+
+                // Compact monthly highlights
+                const monthHighlights = [];
+                CALENDAR_2027_RANGES.forEach(r => {
+                    if (r.start <= monthEnd && r.end >= monthStart && layers[r.type]) {
+                        const badgeColors = {
+                            holiday: 'bg-red-100 text-red-800',
+                            mari: 'bg-amber-100 text-amber-900',
+                            esme: 'bg-rose-100 text-rose-900',
+                            visitor: 'bg-teal-100 text-teal-900'
+                        };
+                        const sDay = r.start.startsWith(monthPrefix) ? Number(r.start.slice(8)) : 1;
+                        const eDay = r.end.startsWith(monthPrefix) ? Number(r.end.slice(8)) : daysInMonth;
+                        const rangeLabel = sDay === eDay ? `${sDay}` : `${sDay}–${eDay}`;
+                        monthHighlights.push(`<span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md ${badgeColors[r.type]}">${rangeLabel}: ${escapeHTML(r.label.split(' (')[0])}</span>`);
+                    }
+                });
+                if (layers.events) {
+                    filteredEvents.filter(e => e.date.startsWith(monthPrefix)).forEach(e => {
+                        monthHighlights.push(`<span class="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800">${Number(e.date.slice(8))}: ${escapeHTML(e.title)}</span>`);
+                    });
+                }
+
+                return `
+                    <div class="bg-white rounded-3xl border border-slate-200/70 p-4 shadow-xs flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between mb-2.5 px-1">
+                                <h4 class="font-bold text-slate-900 text-sm">${monthName} 2027</h4>
+                                <span class="text-[10px] font-semibold text-slate-400">${monthHighlights.length > 0 ? monthHighlights.length + ' key' : 'Quiet'}</span>
+                            </div>
+                            <div class="grid grid-cols-7 gap-1 text-center mb-1">
+                                ${['M','T','W','T','F','S','S'].map(wd => `<span class="text-[10px] font-bold text-slate-400">${wd}</span>`).join('')}
+                            </div>
+                            <div class="grid grid-cols-7 gap-1">${cells}</div>
+                        </div>
+                        ${monthHighlights.length > 0 ? `
+                            <div class="pt-2.5 border-t border-slate-100 flex flex-wrap gap-1.5">
+                                ${monthHighlights.slice(0, 5).join('')}
+                                ${monthHighlights.length > 5 ? `<span class="text-[10px] font-semibold text-slate-400 px-1">+${monthHighlights.length - 5} more</span>` : ''}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            return `${legendHTML}<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">${monthCardsHTML}</div>`;
+        }
+
+        function renderChores() {
+            const memberFilter = state.selectedMemberId;
+            const byMember = state.chores.filter(c => memberFilter === 'all' || c.memberId === memberFilter);
+            const filtered = byMember.filter(c => {
+                if (state.choreFilter === 'active') return !c.completed;
+                if (state.choreFilter === 'done') return c.completed;
+                return true;
+            });
+
+            const pointsByMember = state.members.map(m => {
+                const earned = state.chores
+                    .filter(c => c.memberId === m.id && c.completed)
+                    .reduce((sum, c) => sum + (Number(c.points) || 0), 0);
+                return { ...m, earned };
+            }).sort((a, b) => b.earned - a.earned);
+
+            return `
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">Chores & Family To-Dos</h3>
+                            <p class="text-sm text-slate-500">Track parent action items, school registrations, and kids' goals.</p>
+                        </div>
+                        <button onclick="openModal('chore')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition self-start sm:self-auto">
+                            + Add Task
+                        </button>
+                    </div>
+
+                    <!-- Points Scoreboard -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        ${pointsByMember.map(m => {
+                            const c = MEMBER_COLORS[m.color] || MEMBER_COLORS.slate;
+                            return `
+                                <div class="bg-white rounded-2xl border border-slate-200/70 p-3.5 flex items-center gap-3 shadow-xs">
+                                    <div class="w-10 h-10 rounded-full ${c.bg} ${c.text} font-bold text-sm flex items-center justify-center shrink-0">${escapeHTML(m.initials)}</div>
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-semibold text-slate-500 truncate">${escapeHTML(m.name)}</p>
+                                        <p class="text-base font-extrabold text-slate-900">${m.earned} <span class="text-xs font-semibold text-amber-500">pts</span></p>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- Status Filter Tabs -->
+                    <div class="flex items-center gap-2">
+                        ${['all', 'active', 'done'].map(f => `
+                            <button onclick="setChoreFilter('${f}')" class="px-4 py-2 rounded-xl text-xs font-semibold capitalize transition ${
+                                state.choreFilter === f
+                                    ? 'bg-slate-900 text-white'
+                                    : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                            }">${f === 'done' ? 'Completed' : f}</button>
+                        `).join('')}
+                    </div>
+
+                    <!-- Chore List -->
+                    <div class="bg-white rounded-3xl border border-slate-200/70 shadow-xs divide-y divide-slate-100 overflow-hidden">
+                        ${filtered.length === 0 ? `
+                            <div class="p-10 text-center text-slate-400 text-sm">No tasks match this view.</div>
+                        ` : filtered.map(ch => `
+                            <div class="p-4 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition">
+                                <label class="flex items-center gap-3.5 cursor-pointer flex-1 min-w-0">
+                                    <input type="checkbox" ${ch.completed ? 'checked' : ''} onchange="toggleChore('${ch.id}')" class="w-5 h-5 rounded-lg border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer shrink-0">
+                                    <div class="min-w-0">
+                                        <p class="text-sm sm:text-base font-semibold ${ch.completed ? 'line-through text-slate-400' : 'text-slate-900'}">${escapeHTML(ch.title)}</p>
+                                        <div class="flex flex-wrap items-center gap-2 mt-1">
+                                            ${getMemberBadge(ch.memberId, 'xs')}
+                                            <span class="text-xs text-slate-400">Due: ${escapeHTML(ch.due)}</span>
+                                        </div>
+                                    </div>
+                                </label>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <span class="text-xs font-bold px-2.5 py-1 rounded-full ${ch.completed ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">+${ch.points} pts</span>
+                                    <button onclick="deleteChore('${ch.id}')" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" aria-label="Delete task">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderGroceries() {
+            const unchecked = state.groceries.filter(g => !g.checked);
+            const checked = state.groceries.filter(g => g.checked);
+
+            return `
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">Waitrose & Household Shopping</h3>
+                            <p class="text-sm text-slate-500">${unchecked.length} items to order &bull; Pre-filled with your regular Waitrose staples.</p>
+                        </div>
+                        ${checked.length > 0 ? `
+                            <button onclick="clearCheckedGroceries()" class="text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 px-3.5 py-2.5 rounded-xl transition self-start sm:self-auto">
+                                Clear ${checked.length} Stocked
+                            </button>
+                        ` : ''}
+                    </div>
+
+                    <!-- Inline Quick Add Form -->
+                    <form onsubmit="handleQuickGroceryAdd(event)" class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col sm:flex-row gap-2.5">
+                        <input id="quick-grocery-name" type="text" required placeholder="Add Waitrose item (e.g., Sourdough Loaf)..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <div class="flex gap-2">
+                            <input id="quick-grocery-qty" type="text" placeholder="Qty (1 pack)" class="w-28 sm:w-32 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            <select id="quick-grocery-cat" class="flex-1 sm:w-36 px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                                ${GROCERY_CATEGORIES.map(cat => `<option value="${cat}">${cat}</option>`).join('')}
+                            </select>
+                            <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition shrink-0">Add</button>
+                        </div>
+                    </form>
+
+                    <!-- Categorized Active Items -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${GROCERY_CATEGORIES.map(cat => {
+                            const items = unchecked.filter(g => g.category === cat);
+                            if (items.length === 0) return '';
+                            return `
+                                <div class="bg-white rounded-3xl border border-slate-200/70 shadow-xs p-5">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <h4 class="text-sm font-bold text-slate-900">${cat}</h4>
+                                        <span class="text-xs font-semibold text-slate-400">${items.length}</span>
+                                    </div>
+                                    <div class="space-y-2">
+                                        ${items.map(item => `
+                                            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl hover:bg-slate-50 transition">
+                                                <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
+                                                    <input type="checkbox" onchange="toggleGrocery('${item.id}')" class="w-5 h-5 rounded-md border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0">
+                                                    <span class="text-sm font-medium text-slate-800 truncate">${escapeHTML(item.name)}</span>
+                                                </label>
+                                                <div class="flex items-center gap-2 shrink-0">
+                                                    ${item.qty ? `<span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-lg">${escapeHTML(item.qty)}</span>` : ''}
+                                                    <button onclick="deleteGrocery('${item.id}')" class="text-slate-300 hover:text-rose-500 p-1 transition" aria-label="Remove item">
+                                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    ${unchecked.length === 0 ? `
+                        <div class="bg-white rounded-3xl border border-slate-200/70 p-10 text-center text-slate-500 text-sm">
+                            Your shopping list is empty! Use the bar above to add items.
+                        </div>
+                    ` : ''}
+
+                    <!-- Checked / Recently Delivered Section -->
+                    ${checked.length > 0 ? `
+                        <div class="bg-slate-100/80 rounded-3xl border border-slate-200/60 p-5">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Recently Delivered / In Pantry (${checked.length}) — Uncheck to Reorder</h4>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                ${checked.map(item => `
+                                    <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/70">
+                                        <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
+                                            <input type="checkbox" checked onchange="toggleGrocery('${item.id}')" class="w-4 h-4 rounded border-slate-300 text-indigo-600 cursor-pointer">
+                                            <span class="text-sm line-through text-slate-400 truncate">${escapeHTML(item.name)}</span>
+                                        </label>
+                                        <button onclick="deleteGrocery('${item.id}')" class="text-slate-300 hover:text-rose-500 p-1">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                        </button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function renderExpenses() {
+            const memberFilter = state.selectedMemberId;
+            const byMember = state.expenses.filter(x => memberFilter === 'all' || x.paidBy === memberFilter);
+            const filtered = byMember.filter(x => state.expenseCategoryFilter === 'all' || x.category === state.expenseCategoryFilter);
+
+            const totalFiltered = filtered.reduce((sum, x) => sum + (Number(x.amount) || 0), 0);
+
+            const memberTotals = state.members.map(m => {
+                const paid = state.expenses
+                    .filter(x => x.paidBy === m.id)
+                    .reduce((sum, x) => sum + (Number(x.amount) || 0), 0);
+                return { ...m, paid };
+            }).filter(m => m.paid > 0 || m.role === 'Parent');
+
+            return `
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">Shared Family Costs</h3>
+                            <p class="text-sm text-slate-500">Populated with recent December invoices & receipts (Norland Place, Piano, Waitrose).</p>
+                        </div>
+                        <button onclick="openModal('expense')" class="bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition self-start sm:self-auto">
+                            + Log Cost
+                        </button>
+                    </div>
+
+                    <!-- Spend Summary Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                        <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-5 shadow-md">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">Total Logged Spend</p>
+                            <p class="text-3xl font-extrabold mt-1">${formatCurrency(totalFiltered)}</p>
+                            <p class="text-xs text-slate-400 mt-1">${filtered.length} recorded expense${filtered.length === 1 ? '' : 's'}</p>
+                        </div>
+                        <div class="sm:col-span-2 bg-white rounded-3xl border border-slate-200/70 p-5 shadow-xs">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Paid / Handled By</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                ${memberTotals.map(m => {
+                                    const c = MEMBER_COLORS[m.color] || MEMBER_COLORS.slate;
+                                    return `
+                                        <div class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-slate-50 border border-slate-100">
+                                            <div class="w-8 h-8 rounded-full ${c.bg} ${c.text} text-xs font-bold flex items-center justify-center shrink-0">${escapeHTML(m.initials)}</div>
+                                            <div class="min-w-0">
+                                                <p class="text-xs font-semibold text-slate-600 truncate">${escapeHTML(m.name)}</p>
+                                                <p class="text-sm font-extrabold text-slate-900">${formatCurrency(m.paid)}</p>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Category Filter Pills -->
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                        <button onclick="setExpenseCategoryFilter('all')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
+                            state.expenseCategoryFilter === 'all' ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                        }">All Categories</button>
+                        ${EXPENSE_CATEGORIES.map(cat => `
+                            <button onclick="setExpenseCategoryFilter('${cat}')" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition ${
+                                state.expenseCategoryFilter === cat ? 'bg-slate-900 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                            }">${cat}</button>
+                        `).join('')}
+                    </div>
+
+                    <!-- Expense Feed -->
+                    <div class="bg-white rounded-3xl border border-slate-200/70 shadow-xs divide-y divide-slate-100 overflow-hidden">
+                        ${filtered.length === 0 ? `
+                            <div class="p-10 text-center text-slate-400 text-sm">No expenses logged for this filter yet.</div>
+                        ` : filtered.map(ex => `
+                            <div class="p-4 flex items-center justify-between gap-3 hover:bg-slate-50/70 transition">
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <p class="text-sm sm:text-base font-bold text-slate-900">${escapeHTML(ex.title)}</p>
+                                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-50 text-amber-800">${escapeHTML(ex.category)}</span>
+                                    </div>
+                                    <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                                        ${getMemberBadge(ex.paidBy, 'xs')}
+                                        <span class="text-xs text-slate-400">${formatFriendlyDate(ex.date)}</span>
+                                        ${ex.note ? `<span class="text-xs text-slate-500 truncate">&bull; ${escapeHTML(ex.note)}</span>` : ''}
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3 shrink-0">
+                                    <span class="text-base font-extrabold text-slate-900">${formatCurrency(ex.amount)}</span>
+                                    <button onclick="deleteExpense('${ex.id}')" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" aria-label="Delete expense">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMeals() {
+            const todayName = getTodayDayName();
+            return `
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900">Weekly Meal Planner</h3>
+                        <p class="text-sm text-slate-500">Includes your Lucknam Park Walled Garden dinner and Holland Park weeknight ideas.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${DAYS_OF_WEEK.map(day => {
+                            const meal = state.meals[day] || { dinner: '', cookId: 'all', ingredients: '' };
+                            const isToday = day === todayName;
+                            return `
+                                <div class="bg-white rounded-3xl border ${isToday ? 'border-indigo-300 ring-2 ring-indigo-100' : 'border-slate-200/70'} p-5 shadow-xs flex flex-col justify-between gap-4">
+                                    <div>
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center gap-2">
+                                                <h4 class="text-sm font-bold text-slate-900">${day}</h4>
+                                                ${isToday ? `<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-600 text-white">Today</span>` : ''}
+                                            </div>
+                                            <button onclick="openMealEditModal('${day}')" class="text-xs font-semibold text-indigo-600 hover:bg-indigo-50 px-2.5 py-1 rounded-lg transition">Edit</button>
+                                        </div>
+                                        <p class="text-base font-bold text-slate-800 mt-2">${meal.dinner ? escapeHTML(meal.dinner) : '<span class="text-slate-400 font-normal italic">No dinner planned</span>'}</p>
+                                        ${meal.ingredients ? `<p class="text-xs text-slate-500 mt-1.5"><span class="font-semibold text-slate-600">Key ingredients:</span> ${escapeHTML(meal.ingredients)}</p>` : ''}
+                                    </div>
+                                    <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-[11px] text-slate-400 font-medium">Chef:</span>
+                                            ${getMemberBadge(meal.cookId, 'xs')}
+                                        </div>
+                                        ${meal.ingredients ? `
+                                            <button onclick="sendMealIngredientsToGroceries('${day}')" class="text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-xl transition">
+                                                + Add to Shop
+                                            </button>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderNoteCard(note, compact = false) {
+            const noteStyles = {
+                amber:  'bg-amber-50/90 border-amber-200/80 text-amber-950',
+                indigo: 'bg-indigo-50/90 border-indigo-200/80 text-indigo-950',
+                rose:   'bg-rose-50/90 border-rose-200/80 text-rose-950',
+                teal:   'bg-teal-50/90 border-teal-200/80 text-teal-950'
+            };
+            const style = noteStyles[note.color] || noteStyles.amber;
+            return `
+                <div class="rounded-3xl border p-5 shadow-xs flex flex-col justify-between gap-3 ${style}">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="font-bold text-base">${escapeHTML(note.title)}</h4>
+                            ${!compact ? `
+                                <div class="flex items-center gap-1 shrink-0">
+                                    <button onclick="togglePinNote('${note.id}')" title="${note.pinned ? 'Unpin' : 'Pin to Dashboard'}" class="p-1.5 rounded-lg hover:bg-black/5 transition ${note.pinned ? 'text-indigo-700' : 'text-slate-400'}">
+                                        <svg class="w-4 h-4" fill="${note.pinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+                                    </button>
+                                    <button onclick="deleteNote('${note.id}')" class="p-1.5 rounded-lg hover:bg-black/5 text-slate-500 hover:text-rose-600 transition" aria-label="Delete note">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+                        <p class="text-sm mt-2 whitespace-pre-line opacity-85 leading-relaxed">${escapeHTML(note.content)}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-black/5 text-xs opacity-70 font-medium">
+                        <span>By ${escapeHTML(getMember(note.authorId).name)}</span>
+                        ${note.pinned ? '<span>Pinned</span>' : ''}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderNotes() {
+            const sorted = [...state.notes].sort((a, b) => Number(b.pinned) - Number(a.pinned));
+            return `
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">Family Bulletin Board</h3>
+                            <p class="text-sm text-slate-500">Key trip details, Norland Place club schedules, and party planning notes.</p>
+                        </div>
+                        <button onclick="openModal('note')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition self-start sm:self-auto">
+                            + New Note
+                        </button>
+                    </div>
+
+                    ${sorted.length === 0 ? `
+                        <div class="bg-white rounded-3xl border border-slate-200/70 p-12 text-center text-slate-400 text-sm">No notes on the board yet.</div>
+                    ` : `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            ${sorted.map(n => renderNoteCard(n, false)).join('')}
+                        </div>
+                    `}
+                </div>
+            `;
+        }
+
+        // --- Master Render ---
+        function renderApp() {
+            try {
+                renderNavigation();
+                renderSidebarMembers();
+                renderMemberFilterBar();
+
+                const container = document.getElementById('app-content');
+                switch (state.activeTab) {
+                    case 'dashboard': container.innerHTML = renderDashboard(); break;
+                    case 'calendar':  container.innerHTML = renderCalendar(); break;
+                    case 'chores':    container.innerHTML = renderChores(); break;
+                    case 'groceries': container.innerHTML = renderGroceries(); break;
+                    case 'expenses':  container.innerHTML = renderExpenses(); break;
+                    case 'meals':     container.innerHTML = renderMeals(); break;
+                    case 'notes':     container.innerHTML = renderNotes(); break;
+                    default:          container.innerHTML = renderDashboard();
+                }
+            } catch (err) {
+                console.error('Render error:', err);
+                showToast('Something went wrong rendering the view.', 'error');
+            }
+        }
+
+        // --- State & Cloud Actions ---
+        function switchTab(tabId) {
+            state.activeTab = tabId;
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function selectMemberFilter(memberId) {
+            state.selectedMemberId = (state.selectedMemberId === memberId && memberId !== 'all') ? 'all' : memberId;
+            renderApp();
+        }
+
+        function setChoreFilter(filter) {
+            state.choreFilter = filter;
+            renderApp();
+        }
+
+        function setExpenseCategoryFilter(cat) {
+            state.expenseCategoryFilter = cat;
+            renderApp();
+        }
+
+        function setCalendarView(view) {
+            state.calendarView = view;
+            renderApp();
+        }
+
+        function toggleCalendarLayer(layerKey) {
+            state.calendarLayers[layerKey] = !state.calendarLayers[layerKey];
+            renderApp();
+        }
+
+        function openDay2027Modal(isoDate) {
+            const memberFilter = state.selectedMemberId;
+            const filteredEvents = state.events.filter(e => memberFilter === 'all' || e.memberId === memberFilter || e.memberId === 'all');
+            const info = getDay2027Details(isoDate, filteredEvents);
+            const [y, m, d] = isoDate.split('-').map(Number);
+            const prettyDate = new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+            const items = [];
+            if (info.holiday) items.push(`<div class="p-3 rounded-2xl bg-red-50 border border-red-200 text-red-900 text-xs font-bold">🇬🇧 ${escapeHTML(info.holiday.label)}</div>`);
+            if (info.visitor) items.push(`<div class="p-3 rounded-2xl bg-teal-50 border border-teal-200 text-teal-900 text-xs font-bold">✈️ ${escapeHTML(info.visitor.label)}</div>`);
+            if (info.mariBreak) items.push(`<div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold">🏫 ${escapeHTML(info.mariBreak.label)}</div>`);
+            if (info.esmeBreak) items.push(`<div class="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-900 text-xs font-bold">🧸 ${escapeHTML(info.esmeBreak.label)}</div>`);
+
+            const eventsHTML = info.events.length > 0 ? info.events.map(ev => `
+                <div class="p-3 rounded-2xl bg-indigo-50/70 border border-indigo-200/70 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-indigo-950">${escapeHTML(ev.time)} &bull; ${escapeHTML(ev.title)}</p>
+                        ${ev.location ? `<p class="text-[11px] text-indigo-700/80 mt-0.5">${escapeHTML(ev.location)}</p>` : ''}
+                    </div>
+                    <button onclick="deleteEvent('${ev.id}'); closeModal();" class="text-xs font-semibold text-rose-600 hover:underline shrink-0">Delete</button>
+                </div>
+            `).join('') : '';
+
+            showModal(prettyDate, `
+                <div class="space-y-3">
+                    ${items.length === 0 && !eventsHTML ? `<p class="text-sm text-slate-500 text-center py-4">Regular school/nursery day — no holidays or events logged.</p>` : `${items.join('')}${eventsHTML}`}
+                    <button onclick="openModal('event', '${isoDate}')" class="w-full mt-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">
+                        + Add Event on ${formatFriendlyDate(isoDate)}
+                    </button>
+                </div>
+            `);
+        }
+
+        async function toggleChore(id) {
+            const chore = state.chores.find(c => c.id === id);
+            if (!chore) return;
+            const nextCompleted = !chore.completed;
+            chore.completed = nextCompleted;
+            renderApp();
+            await patchItem('chores', id, { completed: nextCompleted });
+            if (nextCompleted) showToast(`Completed "${chore.title}" (+${chore.points} pts)!`);
+        }
+
+        async function deleteChore(id) {
+            state.chores = state.chores.filter(c => c.id !== id);
+            renderApp();
+            await removeItem('chores', id);
+            showToast('Task removed.');
+        }
+
+        async function deleteEvent(id) {
+            state.events = state.events.filter(e => e.id !== id);
+            renderApp();
+            await removeItem('events', id);
+            showToast('Event deleted.');
+        }
+
+        async function approvePendingEvent(pendingId) {
+            const pending = state.pendingEvents.find(p => p.id === pendingId);
+            if (!pending) return;
+            const newEvent = {
+                id: generateId('e'),
+                title: pending.title,
+                date: pending.date,
+                time: pending.time || '09:00',
+                memberId: pending.memberId || 'all',
+                category: pending.category || 'Family',
+                location: pending.location || ''
+            };
+            state.events.push(newEvent);
+            state.pendingEvents = state.pendingEvents.filter(p => p.id !== pendingId);
+            renderApp();
+            await Promise.all([
+                saveItem('events', newEvent.id, newEvent),
+                removeItem('pendingEvents', pendingId)
+            ]);
+            showToast(`Added "${newEvent.title}" to calendar!`);
+        }
+
+        async function dismissPendingEvent(pendingId) {
+            state.pendingEvents = state.pendingEvents.filter(p => p.id !== pendingId);
+            renderApp();
+            await removeItem('pendingEvents', pendingId);
+            showToast('Email suggestion dismissed.');
+        }
+
+        function editPendingEvent(pendingId) {
+            const pending = state.pendingEvents.find(p => p.id === pendingId);
+            if (!pending) return;
+            openModal('event', pending.date, pending);
+        }
+
+        async function simulateIncomingEmailEvent() {
+            const sample = {
+                id: generateId('pe'),
+                title: 'Mari: Year 1 Parents Evening (Norland Place)',
+                date: '2027-02-04',
+                time: '16:30',
+                memberId: 'm3',
+                category: 'School',
+                location: 'Norland Place School, W11 4UH',
+                sourceSubject: 'Booking Confirmation: Year 1 Spring Parents Evening',
+                sourceFrom: 'Norland Place School Office',
+                createdAt: Date.now()
+            };
+            state.pendingEvents.unshift(sample);
+            closeModal();
+            renderApp();
+            await saveItem('pendingEvents', sample.id, sample);
+            showToast('Simulated incoming email event!');
+        }
+
+        async function deleteExpense(id) {
+            state.expenses = state.expenses.filter(x => x.id !== id);
+            renderApp();
+            await removeItem('expenses', id);
+            showToast('Expense removed.');
+        }
+
+        async function toggleGrocery(id) {
+            const item = state.groceries.find(g => g.id === id);
+            if (!item) return;
+            const nextChecked = !item.checked;
+            item.checked = nextChecked;
+            renderApp();
+            await patchItem('groceries', id, { checked: nextChecked });
+        }
+
+        async function deleteGrocery(id) {
+            state.groceries = state.groceries.filter(g => g.id !== id);
+            renderApp();
+            await removeItem('groceries', id);
+        }
+
+        async function clearCheckedGroceries() {
+            const toDelete = state.groceries.filter(g => g.checked);
+            state.groceries = state.groceries.filter(g => !g.checked);
+            renderApp();
+            await Promise.all(toDelete.map(g => removeItem('groceries', g.id)));
+            showToast('Cleared stocked items.');
+        }
+
+        async function handleQuickGroceryAdd(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('quick-grocery-name');
+            const qtyInput = document.getElementById('quick-grocery-qty');
+            const catInput = document.getElementById('quick-grocery-cat');
+            const name = nameInput.value.trim();
+            if (!name) return;
+
+            const newItem = {
+                id: generateId('g'),
+                name,
+                qty: qtyInput.value.trim() || '1',
+                category: catInput.value,
+                checked: false,
+                createdAt: Date.now()
+            };
+            state.groceries.unshift(newItem);
+            renderApp();
+            await saveItem('groceries', newItem.id, newItem);
+            showToast(`Added "${name}" to Waitrose list.`);
+        }
+
+        async function sendMealIngredientsToGroceries(day) {
+            const meal = state.meals[day];
+            if (!meal || !meal.ingredients) return;
+            const parts = meal.ingredients.split(',').map(s => s.trim()).filter(Boolean);
+            const addedItems = [];
+            parts.forEach(part => {
+                const exists = state.groceries.some(g => g.name.toLowerCase() === part.toLowerCase() && !g.checked);
+                if (!exists) {
+                    const item = {
+                        id: generateId('g'),
+                        name: part,
+                        qty: 'For ' + day.slice(0, 3),
+                        category: 'Meat & Pantry',
+                        checked: false,
+                        createdAt: Date.now()
+                    };
+                    state.groceries.unshift(item);
+                    addedItems.push(item);
+                }
+            });
+            if (addedItems.length > 0) {
+                renderApp();
+                await Promise.all(addedItems.map(item => saveItem('groceries', item.id, item)));
+                showToast(`Added ${addedItems.length} ingredient(s) to Shopping List!`);
+            } else {
+                showToast('Ingredients are already on your list.');
+            }
+        }
+
+        async function togglePinNote(id) {
+            const note = state.notes.find(n => n.id === id);
+            if (!note) return;
+            const nextPinned = !note.pinned;
+            note.pinned = nextPinned;
+            renderApp();
+            await patchItem('notes', id, { pinned: nextPinned });
+            showToast(nextPinned ? 'Note pinned to Overview.' : 'Note unpinned.');
+        }
+
+        async function deleteNote(id) {
+            state.notes = state.notes.filter(n => n.id !== id);
+            renderApp();
+            await removeItem('notes', id);
+            showToast('Note deleted.');
+        }
+
+        // --- Modal Management ---
+        function showModal(title, bodyHTML) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').innerHTML = bodyHTML;
+            const backdrop = document.getElementById('modal-backdrop');
+            backdrop.classList.remove('hidden');
+            backdrop.classList.add('flex');
+        }
+
+        function closeModal() {
+            const backdrop = document.getElementById('modal-backdrop');
+            backdrop.classList.add('hidden');
+            backdrop.classList.remove('flex');
+        }
+
+        function handleBackdropClick(e) {
+            if (e.target.id === 'modal-backdrop') closeModal();
+        }
+
+        function memberOptionsHTML(includeAll = true, selectedId = 'all') {
+            let opts = includeAll ? `<option value="all" ${selectedId === 'all' ? 'selected' : ''}>Everyone</option>` : '';
+            opts += state.members.map(m => `<option value="${m.id}" ${selectedId === m.id ? 'selected' : ''}>${escapeHTML(m.name)}</option>`).join('');
+            return opts;
+        }
+
+        function copyDeviceId() {
+            const el = document.getElementById('device-user-id-input');
+            if (!el) return;
+            el.select();
+            el.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                showToast('Device ID copied!');
+            } catch (err) {
+                showToast('Select and copy the ID manually.', 'error');
+            }
+        }
+
+        function openSyncModal() {
+            const isSynced = state.syncStatus === 'synced';
+            showModal('App Install & Email Sync', `
+                <div class="space-y-4">
+                    <div class="p-4 rounded-2xl ${isSynced ? 'bg-emerald-50 border border-emerald-200' : 'bg-slate-50 border border-slate-200'} flex items-center gap-3">
+                        <span class="w-3 h-3 rounded-full ${isSynced ? 'bg-emerald-500' : 'bg-slate-400'} shrink-0"></span>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900">${isSynced ? 'Real-Time Sync Active' : 'Local Session Mode'}</p>
+                            <p class="text-xs text-slate-600 mt-0.5">${isSynced ? 'Schedules, tasks, Waitrose list, meals, notes, and costs update live across all Kelly-Nguyen devices.' : 'Changes are stored for this session.'}</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200/80 space-y-2">
+                        <p class="text-xs font-bold uppercase tracking-wider text-indigo-800">Add to Phone Home Screen</p>
+                        <p class="text-xs text-indigo-950/80 leading-relaxed"><span class="font-bold">iPhone (Safari):</span> Tap the <span class="font-semibold">Share</span> icon &rarr; <span class="font-semibold">Add to Home Screen</span>.</p>
+                        <p class="text-xs text-indigo-950/80 leading-relaxed"><span class="font-bold">Android (Chrome):</span> Tap the <span class="font-semibold">⋮ Menu</span> &rarr; <span class="font-semibold">Install app</span>.</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <p class="text-xs font-bold uppercase tracking-wider text-amber-900">Automatic Email Sync</p>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-200/70 text-amber-950">${state.pendingEvents.length} pending</span>
+                        </div>
+                        <p class="text-xs text-amber-950/80 leading-relaxed">Events extracted by <span class="font-mono font-semibold">hearth_email_sync.gs</span> appear in the approval banner on Overview & Schedule.</p>
+                        <button onclick="simulateIncomingEmailEvent()" class="w-full py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition">
+                            + Test Incoming Email Event
+                        </button>
+                    </div>
+
+                    ${state.userId ? `
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-500 mb-1.5">Your Device Member ID</label>
+                            <div class="flex gap-2">
+                                <input id="device-user-id-input" type="text" readonly value="${escapeHTML(state.userId)}" class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700">
+                                <button onclick="copyDeviceId()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition shrink-0">Copy</button>
+                            </div>
+                        </div>
+                    ` : ''}
+                    <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">Done</button>
+                </div>
+            `);
+        }
+
+        function openQuickAddMenu() {
+            showModal('Quick Add', `
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="openModal('event')" class="p-4 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 font-bold text-sm text-left transition">
+                        <span class="block text-lg mb-1">📅</span> Add Event
+                    </button>
+                    <button onclick="openModal('chore')" class="p-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm text-left transition">
+                        <span class="block text-lg mb-1">✅</span> Add Task
+                    </button>
+                    <button onclick="openModal('grocery')" class="p-4 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-sm text-left transition">
+                        <span class="block text-lg mb-1">🛒</span> Shopping Item
+                    </button>
+                    <button onclick="openModal('expense')" class="p-4 rounded-2xl bg-orange-50 hover:bg-orange-100 text-orange-800 font-bold text-sm text-left transition">
+                        <span class="block text-lg mb-1">💳</span> Log Cost
+                    </button>
+                    <button onclick="openModal('note')" class="p-4 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-800 font-bold text-sm text-left transition">
+                        <span class="block text-lg mb-1">📝</span> Family Note
+                    </button>
+                    <button onclick="openModal('member')" class="p-4 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm text-left transition">
+                        <span class="block text-lg mb-1">👤</span> Add Member
+                    </button>
+                </div>
+            `);
+        }
+
+        function openModal(type, prefillDate = null, pendingDraft = null) {
+            if (type === 'event') {
+                const draft = pendingDraft || {};
+                showModal(pendingDraft ? 'Review Email Event' : 'New Family Event', `
+                    <form onsubmit="submitEventForm(event)" class="space-y-4">
+                        ${draft.id ? `<input type="hidden" name="pendingId" value="${escapeHTML(draft.id)}">` : ''}
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Event Title</label>
+                            <input name="title" required value="${escapeHTML(draft.title || '')}" placeholder="e.g., Mari Ballet Class or Visitors Arriving" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Date</label>
+                                <input name="date" type="date" required value="${draft.date || prefillDate || TODAY_ISO}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Time</label>
+                                <input name="time" type="time" required value="${escapeHTML(draft.time || '09:00')}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Who</label>
+                                <select name="memberId" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">${memberOptionsHTML(true, draft.memberId || 'all')}</select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Category</label>
+                                <select name="category" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                                    ${['Family', 'School', 'Visitors', 'Birthday', 'Activities', 'Medical', 'Home'].map(cat =>
+                                        `<option ${draft.category === cat ? 'selected' : ''}>${cat}</option>`
+                                    ).join('')}
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Location (optional)</label>
+                            <input name="location" value="${escapeHTML(draft.location || '')}" placeholder="e.g., Norland Place School" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl text-sm shadow-sm transition">${pendingDraft ? 'Approve & Save Event' : 'Save Event'}</button>
+                    </form>
+                `);
+            } else if (type === 'chore') {
+                showModal('Add Family Task / Chore', `
+                    <form onsubmit="submitChoreForm(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Task Description</label>
+                            <input name="title" required placeholder="e.g., Pack Mari's PE kit" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Assign To</label>
+                                <select name="memberId" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">${memberOptionsHTML(false, state.members[0]?.id)}</select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Points</label>
+                                <input name="points" type="number" min="5" max="100" step="5" value="10" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Due</label>
+                            <select name="due" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                                <option>Today</option><option>This Week</option><option>Early Jan</option><option>Before Jan 11</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl text-sm shadow-sm transition">Add Task</button>
+                    </form>
+                `);
+            } else if (type === 'grocery') {
+                showModal('Add Waitrose / Shop Item', `
+                    <form onsubmit="submitGroceryForm(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Item Name</label>
+                            <input name="name" required placeholder="e.g., Yeo Valley Greek Yogurt" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Quantity</label>
+                                <input name="qty" placeholder="e.g., 2 tubs" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Category</label>
+                                <select name="category" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                                    ${GROCERY_CATEGORIES.map(c => `<option>${c}</option>`).join('')}
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl text-sm shadow-sm transition">Add to List</button>
+                    </form>
+                `);
+            } else if (type === 'expense') {
+                showModal('Log Family Cost', `
+                    <form onsubmit="submitExpenseForm(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Description</label>
+                            <input name="title" required placeholder="e.g., Waitrose Order or Chelsea Ballet" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Amount (£)</label>
+                                <input name="amount" type="number" step="0.01" min="0.01" required placeholder="0.00" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Date</label>
+                                <input name="date" type="date" required value="${TODAY_ISO}" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Paid By</label>
+                                <select name="paidBy" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">${memberOptionsHTML(false, state.members[0]?.id)}</select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Category</label>
+                                <select name="category" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                                    ${EXPENSE_CATEGORIES.map(c => `<option>${c}</option>`).join('')}
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Note (optional)</label>
+                            <input name="note" placeholder="e.g., Invoice # or receipt ref" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                        </div>
+                        <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-3 rounded-xl text-sm shadow-sm transition">Save Cost</button>
+                    </form>
+                `);
+            } else if (type === 'note') {
+                showModal('Post Family Note', `
+                    <form onsubmit="submitNoteForm(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Title</label>
+                            <input name="title" required placeholder="e.g., School Pickup Plan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Message</label>
+                            <textarea name="content" rows="3" required placeholder="Write note details..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Posted By</label>
+                                <select name="authorId" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">${memberOptionsHTML(false, state.members[0]?.id)}</select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Color</label>
+                                <select name="color" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                                    <option value="amber">Warm Yellow</option>
+                                    <option value="indigo">Soft Indigo</option>
+                                    <option value="teal">Mint Teal</option>
+                                    <option value="rose">Blush Rose</option>
+                                </select>
+                            </div>
+                        </div>
+                        <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+                            <input type="checkbox" name="pinned" checked class="w-4 h-4 rounded text-indigo-600">
+                            Pin to Overview dashboard
+                        </label>
+                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl text-sm shadow-sm transition">Post Note</button>
+                    </form>
+                `);
+            } else if (type === 'member') {
+                showModal('Add Family Member', `
+                    <form onsubmit="submitMemberForm(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Name</label>
+                            <input name="name" required placeholder="e.g., Grandma or Nanny" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Role</label>
+                                <select name="role" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                                    <option>Parent</option><option>Child</option><option>Grandparent</option><option>Caregiver</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Color Tag</label>
+                                <select name="color" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                                    <option value="violet">Violet</option><option value="sky">Sky Blue</option><option value="indigo">Indigo</option><option value="teal">Teal</option><option value="amber">Amber</option><option value="rose">Rose</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl text-sm shadow-sm transition">Add Member</button>
+                    </form>
+                `);
+            }
+        }
+
+        function openMealEditModal(day) {
+            const meal = state.meals[day] || { dinner: '', cookId: 'all', ingredients: '' };
+            showModal(`Edit ${day} Dinner`, `
+                <form onsubmit="submitMealForm(event, '${day}')" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Dinner Idea</label>
+                        <input name="dinner" required value="${escapeHTML(meal.dinner)}" placeholder="e.g., Tacos & Rice" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Who's Cooking?</label>
+                        <select name="cookId" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">${memberOptionsHTML(true, meal.cookId)}</select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">Key Ingredients (comma-separated)</label>
+                        <input name="ingredients" value="${escapeHTML(meal.ingredients)}" placeholder="e.g., Radiatori Pasta, White Beans, Garlic" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl text-sm shadow-sm transition">Save Meal</button>
+                </form>
+            `);
+        }
+
+        // --- Form Submission Handlers ---
+        async function submitEventForm(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const pendingId = fd.get('pendingId');
+            const ev = {
+                id: generateId('e'),
+                title: fd.get('title').trim(),
+                date: fd.get('date'),
+                time: fd.get('time'),
+                memberId: fd.get('memberId'),
+                category: fd.get('category'),
+                location: fd.get('location').trim()
+            };
+            state.events.push(ev);
+            if (pendingId) {
+                state.pendingEvents = state.pendingEvents.filter(p => p.id !== pendingId);
+            }
+            closeModal();
+            renderApp();
+            await saveItem('events', ev.id, ev);
+            if (pendingId) {
+                await removeItem('pendingEvents', pendingId);
+            }
+            showToast(pendingId ? 'Email event approved & saved!' : 'Event saved & synced!');
+        }
+
+        async function submitChoreForm(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const ch = {
+                id: generateId('c'),
+                title: fd.get('title').trim(),
+                memberId: fd.get('memberId'),
+                due: fd.get('due'),
+                points: Number(fd.get('points')) || 10,
+                completed: false,
+                createdAt: Date.now()
+            };
+            state.chores.unshift(ch);
+            closeModal();
+            renderApp();
+            await saveItem('chores', ch.id, ch);
+            showToast('New task assigned & synced!');
+        }
+
+        async function submitGroceryForm(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const item = {
+                id: generateId('g'),
+                name: fd.get('name').trim(),
+                qty: fd.get('qty').trim() || '1',
+                category: fd.get('category'),
+                checked: false,
+                createdAt: Date.now()
+            };
+            state.groceries.unshift(item);
+            closeModal();
+            renderApp();
+            await saveItem('groceries', item.id, item);
+            showToast('Item added to Waitrose list!');
+        }
+
+        async function submitExpenseForm(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const ex = {
+                id: generateId('x'),
+                title: fd.get('title').trim(),
+                amount: parseFloat(fd.get('amount')) || 0,
+                date: fd.get('date'),
+                paidBy: fd.get('paidBy'),
+                category: fd.get('category'),
+                note: fd.get('note').trim(),
+                createdAt: Date.now()
+            };
+            state.expenses.unshift(ex);
+            closeModal();
+            renderApp();
+            await saveItem('expenses', ex.id, ex);
+            showToast('Family cost logged & synced!');
+        }
+
+        async function submitNoteForm(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const note = {
+                id: generateId('n'),
+                title: fd.get('title').trim(),
+                content: fd.get('content').trim(),
+                authorId: fd.get('authorId'),
+                color: fd.get('color'),
+                pinned: fd.get('pinned') === 'on',
+                createdAt: Date.now()
+            };
+            state.notes.unshift(note);
+            closeModal();
+            renderApp();
+            await saveItem('notes', note.id, note);
+            showToast('Note posted & synced!');
+        }
+
+        async function submitMemberForm(e) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const name = fd.get('name').trim();
+            if (!name) return;
+            const member = {
+                id: generateId('m'),
+                name,
+                role: fd.get('role'),
+                initials: name.slice(0, 2).toUpperCase(),
+                color: fd.get('color')
+            };
+            state.members.push(member);
+            closeModal();
+            renderApp();
+            await saveItem('members', member.id, member);
+            showToast(`${name} joined the family!`);
+        }
+
+        async function submitMealForm(e, day) {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const meal = {
+                day,
+                dinner: fd.get('dinner').trim(),
+                cookId: fd.get('cookId'),
+                ingredients: fd.get('ingredients').trim()
+            };
+            state.meals[day] = meal;
+            closeModal();
+            renderApp();
+            await saveItem('meals', day, meal);
+            showToast(`${day}'s dinner updated & synced!`);
+        }
+
+        // Expose handlers globally for inline HTML attributes
+        Object.assign(window, {
+            switchTab,
+            selectMemberFilter,
+            setChoreFilter,
+            setExpenseCategoryFilter,
+            setCalendarView,
+            toggleCalendarLayer,
+            openDay2027Modal,
+            toggleChore,
+            deleteChore,
+            deleteEvent,
+            approvePendingEvent,
+            dismissPendingEvent,
+            editPendingEvent,
+            simulateIncomingEmailEvent,
+            deleteExpense,
+            toggleGrocery,
+            deleteGrocery,
+            clearCheckedGroceries,
+            handleQuickGroceryAdd,
+            sendMealIngredientsToGroceries,
+            togglePinNote,
+            deleteNote,
+            openModal,
+            openQuickAddMenu,
+            openSyncModal,
+            openMealEditModal,
+            closeModal,
+            handleBackdropClick,
+            copyDeviceId,
+            submitEventForm,
+            submitChoreForm,
+            submitGroceryForm,
+            submitExpenseForm,
+            submitNoteForm,
+            submitMemberForm,
+            submitMealForm
+        });
+
+        // --- App Initialization ---
+        window.onload = function () {
+            const dateStr = today.toLocaleDateString('en-GB', {
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+            });
+            const desktopDate = document.getElementById('desktop-date-label');
+            const mobileDate = document.getElementById('mobile-date-label');
+            if (desktopDate) desktopDate.textContent = dateStr;
+            if (mobileDate) mobileDate.textContent = today.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+
+            renderApp();
+            initCloudSync();
+        };
+    </script>
+</body>
+</html>
